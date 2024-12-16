@@ -1,5 +1,5 @@
 /build/
-/extras/EsotericSoftwareSpine/src/test/data/jsonFiles/*.json
+/extras/esoteric-software-spine/src/test/data/jsonFiles/*.json
 /lib/
 /rhubarb/lib/
 /website/
