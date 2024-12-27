@@ -2,6 +2,7 @@
 
 #include <format.h>
 
+#include <exception>
 #include <fstream>
 
 #include "string-tools.h"
