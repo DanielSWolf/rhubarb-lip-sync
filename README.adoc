@@ -385,21 +385,42 @@ As a rule of thumb, everything you can use through the command-line interface ad
 
 To use Rhubarb Lip Sync on Windows, macOS, or Linux, you can just download the binary release for your operating system. If you want to modify the code or use Rhubarb on a less-common operating system, this section describes how to build it yourself.
 
-You'll need the following software installed:
+=== Prerequisites
 
-* CMake 3.10+
-* A C{plus}{plus} compiler that supports C{plus}{plus}17 +
-(Rhubarb Lip Sync is regularly built using Visual Studio 2019, Xcode 14, GCC 10, and Clang 12.)
+* CMake 4.3 or later
+* A C{plus}{plus} compiler that supports C{plus}{plus}23 +
+(Rhubarb Lip Sync is regularly built using Visual Studio 2026, Xcode 26, GCC 15, and Clang 20.)
 * A current version of Boost
-* JDK 8.x (for building Rhubarb for Spine)
+* Node.js 24 or later
+* JDK 21 (for building Rhubarb for Spine)
 
-Then, follow these steps:
+Make sure your checkout includes the Git LFS files, which contain audio fixtures used by the tests. From the repository root, run:
 
-. Create an empty directory `/build` within the Rhubarb repository
-. Move to the new `/build` directory
-. Configure CMake by running `cmake ..` +
-Optionally, pass flags for setting the generator, compiler etc.. For working examples, see `.github\workflows\ci.yml`.
-. Build Rhubarb Lip Sync by running `cmake --build . --config Release`
+[source,shell]
+----
+git lfs pull
+npm install
+----
+
+=== Native command-line tool only
+
+[source,shell]
+----
+npm run build -- rhubarb
+----
+
+This builds the native executable and places it alongside its runtime resources in `cli-build/rhubarb/`.
+
+=== Full release package
+
+[source,shell]
+----
+npm run build
+----
+
+This creates a release archive in `cli-build/` (`.tar.xz` on Linux, `.zip` on Windows and macOS).
+
+Run `npm run build -- --help` to see the available targets and options, including `--compiler` to select a toolchain and `--test` to run tests after building.
 
 == I'd love to hear from you!
 
