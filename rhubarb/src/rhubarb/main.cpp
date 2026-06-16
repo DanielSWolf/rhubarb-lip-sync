@@ -3,7 +3,6 @@
 #include <tclap/CmdLine.h>
 
 #include <boost/range/adaptor/transformed.hpp>
-#include <boost/utility/in_place_factory.hpp>
 #include <fstream>
 #include <iostream>
 
@@ -34,11 +33,11 @@
 #include "tools/string-tools.h"
 #include "tools/text-files.h"
 
-using boost::optional;
 using boost::adaptors::transformed;
 using std::exception;
 using std::make_shared;
 using std::make_unique;
+using std::optional;
 using std::shared_ptr;
 using std::string;
 using std::unique_ptr;
@@ -299,7 +298,7 @@ int main(int platformArgc, char* platformArgv[]) {
             JoiningContinuousTimeline<Shape> animation = animateWaveFile(
                 inputFilePath,
                 dialogFile.isSet() ? readUtf8File(u8path(dialogFile.getValue()))
-                                   : boost::optional<string>(),
+                                   : optional<string>(),
                 *createRecognizer(recognizerType.getValue()),
                 targetShapeSet,
                 maxThreadCount.getValue(),
@@ -310,7 +309,7 @@ int main(int platformArgc, char* platformArgv[]) {
             // Export animation
             optional<std::ofstream> outputFile;
             if (outputFileName.isSet()) {
-                outputFile = boost::in_place(u8path(outputFileName.getValue()));
+                outputFile.emplace(u8path(outputFileName.getValue()));
                 outputFile->exceptions(std::ifstream::failbit | std::ifstream::badbit);
             }
             ExporterInput exporterInput = ExporterInput(inputFilePath, animation, targetShapeSet);

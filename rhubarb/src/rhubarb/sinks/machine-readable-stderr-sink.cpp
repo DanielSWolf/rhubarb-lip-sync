@@ -5,8 +5,8 @@
 #include "semantic-entries.h"
 #include "tools/string-tools.h"
 
-using boost::optional;
 using logging::Level;
+using std::optional;
 using std::string;
 
 MachineReadableStderrSink::MachineReadableStderrSink(Level minLevel) :

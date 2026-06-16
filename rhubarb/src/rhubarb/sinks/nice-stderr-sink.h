@@ -19,6 +19,6 @@ private:
 
     logging::Level minLevel;
     double progress;
-    boost::optional<ProgressBar> progressBar;
+    std::optional<ProgressBar> progressBar;
     std::shared_ptr<Sink> innerSink;
 };

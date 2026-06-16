@@ -6,10 +6,10 @@
 #include "time/continuous-timeline.h"
 #include "tools/array.h"
 
-using boost::optional;
 using boost::algorithm::clamp;
 using std::array;
 using std::map;
+using std::optional;
 using std::pair;
 using std::chrono::duration_cast;
 

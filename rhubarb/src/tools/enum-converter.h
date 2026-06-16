@@ -3,8 +3,8 @@
 #include <format.h>
 
 #include <boost/algorithm/string.hpp>
-#include <boost/optional.hpp>
 #include <map>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -16,10 +16,10 @@ public:
 
     virtual ~EnumConverter() = default;
 
-    virtual boost::optional<std::string> tryToString(TEnum value) {
+    virtual std::optional<std::string> tryToString(TEnum value) {
         initialize();
         auto it = valueToNameMap.find(value);
-        return it != valueToNameMap.end() ? it->second : boost::optional<std::string>();
+        return it != valueToNameMap.end() ? it->second : std::optional<std::string>();
     }
 
     std::string toString(TEnum value) {
@@ -35,10 +35,10 @@ public:
         return *result;
     }
 
-    virtual boost::optional<TEnum> tryParse(const std::string& s) {
+    virtual std::optional<TEnum> tryParse(const std::string& s) {
         initialize();
         auto it = lowerCaseNameToValueMap.find(boost::algorithm::to_lower_copy(s));
-        return it != lowerCaseNameToValueMap.end() ? it->second : boost::optional<TEnum>();
+        return it != lowerCaseNameToValueMap.end() ? it->second : std::optional<TEnum>();
     }
 
     TEnum parse(const std::string& s) {

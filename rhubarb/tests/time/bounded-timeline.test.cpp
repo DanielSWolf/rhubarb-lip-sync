@@ -3,8 +3,8 @@
 #include <gmock/gmock.h>
 
 using namespace testing;
-using boost::optional;
 using std::initializer_list;
+using std::optional;
 using std::vector;
 
 TEST(BoundedTimeline, constructors_initializeState) {
