@@ -4,7 +4,6 @@
 #include <utf8.h>
 #include <utf8proc.h>
 
-#include <boost/algorithm/string/trim.hpp>
 #include <regex>
 
 using std::regex;
@@ -13,6 +12,34 @@ using std::string;
 using std::u32string;
 using std::vector;
 using std::wstring;
+
+namespace {
+
+bool isWhitespace(char c) {
+    return std::isspace(static_cast<unsigned char>(c)) != 0;
+}
+
+} // namespace
+
+std::string trim(const std::string& s) {
+    return trimIf(s, isWhitespace);
+}
+
+std::string trimLeft(const std::string& s) {
+    return trimLeftIf(s, isWhitespace);
+}
+
+std::string trimRight(const std::string& s) {
+    return trimRightIf(s, isWhitespace);
+}
+
+string toLowerCase(const string& s) {
+    string result = s;
+    std::ranges::transform(result, result.begin(), [](unsigned char c) {
+        return static_cast<char>(std::tolower(c));
+    });
+    return result;
+}
 
 vector<string> splitIntoLines(const string& s) {
     vector<string> lines;
@@ -23,9 +50,8 @@ vector<string> splitIntoLines(const string& s) {
     while (p <= end) {
         // Add a new result line when we hit a \n character or the end of the string
         if (p == end || *p == '\n') {
-            string line(lineBegin, p);
             // Trim \r characters
-            boost::algorithm::trim_if(line, [](char c) { return c == '\r'; });
+            string line{trimIf(string(lineBegin, p), [](char c) { return c == '\r'; })};
             lines.push_back(line);
             lineBegin = p + 1;
         }
@@ -65,8 +91,7 @@ vector<string> wrapSingleLineString(const string& s, int lineLength, int hanging
             }
 
             // Add trimmed line to list
-            string line(lineBegin, lineEnd);
-            boost::algorithm::trim_right(line);
+            string line{trimRight(string(lineBegin, lineEnd))};
             lines.push_back(string(currentIndent, ' ') + line);
 
             // Resume after the last line, skipping spaces

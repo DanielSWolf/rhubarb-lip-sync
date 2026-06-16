@@ -13,6 +13,7 @@ extern "C" {
 #include <ngram_search.h>
 #include <pocketsphinx_internal.h>
 #include <sphinxbase/err.h>
+#include <tools/string-tools.h>
 }
 
 using std::invalid_argument;
@@ -58,8 +59,7 @@ void sphinxLogCallback(void* user_data, err_lvl_t errorLevel, const char* format
     }
     const regex waste("^(DEBUG|INFO|INFOCONT|WARN|ERROR|FATAL): ");
     string message =
-        std::regex_replace(chars.data(), waste, "", std::regex_constants::format_first_only);
-    boost::algorithm::trim(message);
+        trim(std::regex_replace(chars.data(), waste, "", std::regex_constants::format_first_only));
 
     const logging::Level logLevel = convertSphinxErrorLevel(errorLevel);
     logging::log(logLevel, message);

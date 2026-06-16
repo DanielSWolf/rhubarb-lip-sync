@@ -2,8 +2,35 @@
 
 #include <utf8proc.h>
 
+#include <algorithm>
 #include <boost/lexical_cast.hpp>
+#include <string>
 #include <vector>
+
+std::string trim(const std::string& s);
+std::string trimLeft(const std::string& s);
+std::string trimRight(const std::string& s);
+
+template <typename Predicate>
+std::string trimIf(const std::string& s, Predicate predicate) {
+    auto first = std::find_if_not(s.begin(), s.end(), predicate);
+    auto last = std::find_if_not(s.rbegin(), s.rend(), predicate).base();
+    return first < last ? std::string(first, last) : std::string();
+}
+
+template <typename Predicate>
+std::string trimLeftIf(const std::string& s, Predicate predicate) {
+    auto first = std::find_if_not(s.begin(), s.end(), predicate);
+    return std::string(first, s.end());
+}
+
+template <typename Predicate>
+std::string trimRightIf(const std::string& s, Predicate predicate) {
+    auto last = std::find_if_not(s.rbegin(), s.rend(), predicate).base();
+    return std::string(s.begin(), last);
+}
+
+std::string toLowerCase(const std::string& s);
 
 std::vector<std::string> splitIntoLines(const std::string& s);
 

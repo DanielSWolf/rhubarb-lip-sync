@@ -2,9 +2,8 @@
 
 #include <format.h>
 
-#include <boost/algorithm/string.hpp>
-
 #include "ogg-vorbis-file-reader.h"
+#include "tools/string-tools.h"
 #include "wave-file-reader.h"
 
 using std::runtime_error;
@@ -13,7 +12,7 @@ using std::filesystem::path;
 
 std::unique_ptr<AudioClip> createAudioFileClip(path filePath) {
     try {
-        const string extension = boost::algorithm::to_lower_copy(filePath.extension().u8string());
+        const string extension = toLowerCase(filePath.extension().u8string());
         if (extension == ".wav") {
             return std::make_unique<WaveFileReader>(filePath);
         }
