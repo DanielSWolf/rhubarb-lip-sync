@@ -17,7 +17,7 @@ std::ostream& operator<<(std::ostream&, centiseconds cs);
 #pragma warning(push)
 #pragma warning(disable : 4455)
 
-inline constexpr centiseconds operator"" _cs(unsigned long long cs) {
+inline constexpr centiseconds operator""_cs(unsigned long long cs) {
     return centiseconds(cs);
 }
 
