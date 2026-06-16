@@ -3,7 +3,6 @@
 #include <format.h>
 
 #include <algorithm>
-#include <boost/algorithm/clamp.hpp>
 #include <chrono>
 #include <cmath>
 #include <future>
@@ -13,7 +12,7 @@ using std::string;
 
 double sanitizeProgress(double progress) {
     // Make sure value is in [0..1] range
-    return std::isnan(progress) ? 0.0 : boost::algorithm::clamp(progress, 0.0, 1.0);
+    return std::isnan(progress) ? 0.0 : std::clamp(progress, 0.0, 1.0);
 }
 
 ProgressBar::ProgressBar(double progress) :

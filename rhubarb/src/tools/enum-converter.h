@@ -2,11 +2,12 @@
 
 #include <format.h>
 
-#include <boost/algorithm/string.hpp>
 #include <map>
 #include <optional>
 #include <utility>
 #include <vector>
+
+#include "string-tools.h"
 
 template <typename TEnum>
 class EnumConverter {
@@ -37,7 +38,7 @@ public:
 
     virtual std::optional<TEnum> tryParse(const std::string& s) {
         initialize();
-        auto it = lowerCaseNameToValueMap.find(boost::algorithm::to_lower_copy(s));
+        auto it = lowerCaseNameToValueMap.find(toLowerCase(s));
         return it != lowerCaseNameToValueMap.end() ? it->second : std::optional<TEnum>();
     }
 
@@ -81,7 +82,7 @@ private:
         for (const auto& pair : getMemberData()) {
             TEnum value = pair.first;
             std::string name = pair.second;
-            lowerCaseNameToValueMap[boost::algorithm::to_lower_copy(name)] = value;
+            lowerCaseNameToValueMap[toLowerCase(name)] = value;
             valueToNameMap[value] = name;
             values.push_back(value);
         }

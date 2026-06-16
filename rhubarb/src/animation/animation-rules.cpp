@@ -1,13 +1,13 @@
 #include "animation-rules.h"
 
+#include <algorithm>
 #include <array>
-#include <boost/algorithm/clamp.hpp>
 
 #include "core/shape.h"
 #include "time/continuous-timeline.h"
 
-using boost::algorithm::clamp;
 using std::array;
+using std::clamp;
 using std::map;
 using std::optional;
 using std::pair;
