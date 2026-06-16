@@ -15,6 +15,6 @@ public:
 private:
     logging::Level minLevel;
     bool quietSoFar = true;
-    boost::optional<std::filesystem::path> inputFilePath;
+    std::optional<std::filesystem::path> inputFilePath;
     std::shared_ptr<Sink> innerSink;
 };

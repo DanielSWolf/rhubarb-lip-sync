@@ -17,10 +17,10 @@ extern "C" {
 #include <state_align_search.h>
 }
 
-using boost::optional;
 using std::array;
 using std::invalid_argument;
 using std::map;
+using std::optional;
 using std::regex;
 using std::regex_replace;
 using std::runtime_error;
@@ -166,7 +166,7 @@ static lambda_unique_ptr<ps_decoder_t> createDecoder(optional<std::string> dialo
 optional<Timeline<Phone>> getPhoneAlignment(
     const vector<s3wid_t>& wordIds, const vector<int16_t>& audioBuffer, ps_decoder_t& decoder
 ) {
-    if (wordIds.empty()) return boost::none;
+    if (wordIds.empty()) return std::nullopt;
 
     // Create alignment list
     lambda_unique_ptr<ps_alignment_t> alignment(
@@ -214,7 +214,7 @@ optional<Timeline<Phone>> getPhoneAlignment(
 
         // End search
         error = ps_search_finish(search.get());
-        if (error) return boost::none;
+        if (error) return std::nullopt;
     }
 
     // Extract phones with timestamps

@@ -1,6 +1,6 @@
 #include "tokenization.h"
 
-#include <boost/optional/optional.hpp>
+#include <optional>
 #include <regex>
 
 #include "tools/string-tools.h"
@@ -12,8 +12,8 @@ extern "C" {
 #include <lang/usenglish/usenglish.h>
 }
 
-using boost::optional;
 using std::function;
+using std::optional;
 using std::pair;
 using std::regex;
 using std::runtime_error;
@@ -81,7 +81,7 @@ optional<string> findSimilarDictionaryWord(
         }
     }
 
-    return boost::none;
+    return std::nullopt;
 }
 
 vector<string> tokenizeText(

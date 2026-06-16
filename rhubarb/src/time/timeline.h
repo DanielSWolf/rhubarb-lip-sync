@@ -1,5 +1,7 @@
 #pragma once
-#include <boost/optional.hpp>
+#include <cassert>
+#include <functional>
+#include <optional>
 #include <set>
 #include <type_traits>
 
@@ -55,18 +57,18 @@ public:
 
     class ReferenceWrapper {
     public:
-        operator boost::optional<T>() const {
+        operator std::optional<T>() const {
             auto optional = timeline.get(time);
-            return optional ? optional->getValue() : boost::optional<T>();
+            return optional ? optional->getValue() : std::optional<T>();
         }
 
         operator const T&() const {
             auto optional = timeline.get(time);
             assert(optional);
-            return optional->getValue();
+            return optional->get().getValue();
         }
 
-        ReferenceWrapper& operator=(boost::optional<const T&> value) {
+        ReferenceWrapper& operator=(std::optional<std::reference_wrapper<const T>> value) {
             if (value) {
                 timeline.set(time, time + time_type(1), *value);
             } else {
@@ -167,9 +169,11 @@ public:
         }
     }
 
-    boost::optional<const Timed<T>&> get(time_type time) const {
+    std::optional<std::reference_wrapper<const Timed<T>>> get(time_type time) const {
         iterator it = find(time);
-        return (it != end()) ? *it : boost::optional<const Timed<T>&>();
+        if (it == end()) return std::nullopt;
+
+        return *it;
     }
 
     virtual void clear(const TimeRange& range) {

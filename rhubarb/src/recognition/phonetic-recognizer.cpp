@@ -6,7 +6,7 @@
 #include "time/timed-logging.h"
 #include "time/timeline.h"
 
-using boost::optional;
+using std::optional;
 using std::runtime_error;
 using std::string;
 using std::unique_ptr;

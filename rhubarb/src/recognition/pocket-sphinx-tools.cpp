@@ -15,8 +15,8 @@ extern "C" {
 #include <sphinxbase/err.h>
 }
 
-using boost::optional;
 using std::invalid_argument;
+using std::optional;
 using std::regex;
 using std::runtime_error;
 using std::string;

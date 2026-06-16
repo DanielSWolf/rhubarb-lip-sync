@@ -6,9 +6,9 @@
 #include <functional>
 
 using namespace testing;
-using boost::none;
-using boost::optional;
 using std::initializer_list;
+using std::nullopt;
+using std::optional;
 using std::vector;
 
 TEST(Timeline, constructors_initializeState) {
@@ -164,7 +164,7 @@ TEST(Timeline, get) {
     };
     int i = -1;
     for (Timed<int>* expectedResult : expectedResults) {
-        optional<const Timed<int>&> value = timeline.get(centiseconds(++i));
+        auto value = timeline.get(centiseconds(++i));
         if (expectedResult != nullptr) {
             EXPECT_TRUE(value) << "i: " << i;
             if (value) {
@@ -216,7 +216,7 @@ TEST(Timeline, clear) {
 
 void testSetter(const std::function<void(const Timed<int>&, Timeline<int>&)>& set) {
     Timeline<int> timeline;
-    vector<optional<int>> expectedValues(20, none);
+    vector<optional<int>> expectedValues(20, nullopt);
     auto newElements = {
         Timed<int>(1_cs, 2_cs, 4),
         Timed<int>(3_cs, 6_cs, 4),
@@ -252,7 +252,7 @@ void testSetter(const std::function<void(const Timed<int>&, Timeline<int>&)>& se
         // Check timeline via indexer
         for (centiseconds t = 0_cs; t < 10_cs; ++t) {
             optional<int> actual = timeline[t];
-            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : none);
+            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : nullopt);
         }
 
         // Check timeline via iterators
@@ -293,15 +293,15 @@ TEST(Timeline, set) {
 
 TEST(Timeline, indexer_get) {
     Timeline<int> timeline{{1_cs, 2_cs, 1}, {2_cs, 4_cs, 2}, {6_cs, 9_cs, 3}};
-    vector<optional<int>> expectedValues{none, 1, 2, 2, none, none, 3, 3, 3};
+    vector<optional<int>> expectedValues{nullopt, 1, 2, 2, nullopt, nullopt, 3, 3, 3};
     for (centiseconds t = 0_cs; t < 9_cs; ++t) {
         {
             optional<int> actual = timeline[t];
-            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : none);
+            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : nullopt);
         }
         {
             optional<int> actual = timeline[t];
-            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : none);
+            EXPECT_EQ(expectedValues[t.count()], actual ? optional<int>(*actual) : nullopt);
         }
         if (expectedValues[t.count()]) {
             {

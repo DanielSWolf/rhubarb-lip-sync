@@ -1,7 +1,5 @@
 #include "rough-animation.h"
 
-#include <boost/optional.hpp>
-
 // Create timeline of shapes using a bidirectional algorithm.
 // Here's a rough sketch:
 //

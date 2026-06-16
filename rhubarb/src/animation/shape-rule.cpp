@@ -1,12 +1,13 @@
 #include "shape-rule.h"
 
 #include <boost/range/adaptor/transformed.hpp>
+#include <optional>
 #include <utility>
 
 #include "time/continuous-timeline.h"
 
-using boost::optional;
 using boost::adaptors::transformed;
+using std::optional;
 
 template <typename T, bool AutoJoin>
 ContinuousTimeline<optional<T>, AutoJoin> boundedTimelinetoContinuousOptional(
@@ -14,7 +15,7 @@ ContinuousTimeline<optional<T>, AutoJoin> boundedTimelinetoContinuousOptional(
 ) {
     return {
         timeline.getRange(),
-        boost::none,
+        std::nullopt,
         timeline | transformed([](const Timed<T>& timedValue) {
             return Timed<optional<T>>(timedValue.getTimeRange(), timedValue.getValue());
         })
@@ -27,7 +28,7 @@ ShapeRule::ShapeRule(ShapeSet shapeSet, optional<Phone> phone, TimeRange phoneTi
     phoneTiming(phoneTiming) {}
 
 ShapeRule ShapeRule::getInvalid() {
-    return {{}, boost::none, {0_cs, 0_cs}};
+    return {{}, std::nullopt, {0_cs, 0_cs}};
 }
 
 bool ShapeRule::operator==(const ShapeRule& rhs) const {
@@ -51,7 +52,7 @@ ContinuousTimeline<ShapeRule> getShapeRules(const BoundedTimeline<Phone>& phones
 
     // Create timeline of shape rules
     ContinuousTimeline<ShapeRule> shapeRules(
-        phones.getRange(), {{Shape::X}, boost::none, {0_cs, 0_cs}}
+        phones.getRange(), {{Shape::X}, std::nullopt, {0_cs, 0_cs}}
     );
     centiseconds previousDuration = 0_cs;
     for (const auto& timedPhone : continuousPhones) {
