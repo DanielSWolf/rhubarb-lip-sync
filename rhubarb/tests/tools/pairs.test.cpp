@@ -1,6 +1,6 @@
-#include <gmock/gmock.h>
-
 #include "tools/pairs.h"
+
+#include <gmock/gmock.h>
 
 using namespace testing;
 using std::pair;

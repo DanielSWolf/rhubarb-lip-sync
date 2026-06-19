@@ -1,9 +1,9 @@
+#include "time/timeline.h"
+
 #include <gmock/gmock.h>
 
 #include <boost/optional/optional_io.hpp>
 #include <functional>
-
-#include "time/timeline.h"
 
 using namespace testing;
 using boost::none;

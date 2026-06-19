@@ -1,6 +1,6 @@
-#include <gmock/gmock.h>
-
 #include "tools/string-tools.h"
+
+#include <gmock/gmock.h>
 
 using namespace testing;
 using std::string;
