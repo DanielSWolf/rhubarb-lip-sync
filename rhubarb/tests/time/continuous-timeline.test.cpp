@@ -1,6 +1,6 @@
-#include <gmock/gmock.h>
-
 #include "time/continuous-timeline.h"
+
+#include <gmock/gmock.h>
 
 using namespace testing;
 using boost::optional;

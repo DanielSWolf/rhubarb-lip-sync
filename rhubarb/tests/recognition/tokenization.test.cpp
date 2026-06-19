@@ -1,10 +1,10 @@
-﻿#include <gmock/gmock.h>
+﻿#include "recognition/tokenization.h"
+
+#include <gmock/gmock.h>
 #include <utf8.h>
 
 #include <regex>
 #include <unordered_set>
-
-#include "recognition/tokenization.h"
 
 using namespace testing;
 using std::regex;

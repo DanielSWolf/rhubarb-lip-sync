@@ -1,6 +1,6 @@
-#include <gmock/gmock.h>
-
 #include "tools/lazy.h"
+
+#include <gmock/gmock.h>
 
 using namespace testing;
 

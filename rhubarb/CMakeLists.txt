@@ -500,15 +500,15 @@ target_compile_options(rhubarb PUBLIC ${enableWarningsFlags})
 
 # Define test project
 set(TEST_FILES
-    tests/string-tools-tests.cpp
-    tests/timeline-tests.cpp
-    tests/bounded-timeline-tests.cpp
-    tests/continuous-timeline-tests.cpp
-    tests/pairs-tests.cpp
-    tests/tokenization-tests.cpp
-    tests/g2p-tests.cpp
-    tests/lazy-tests.cpp
-    tests/wave-file-reader-tests.cpp
+    tests/audio/wave-file-reader.test.cpp
+    tests/recognition/g2p.test.cpp
+    tests/recognition/tokenization.test.cpp
+    tests/time/continuous-timeline.test.cpp
+    tests/time/bounded-timeline.test.cpp
+    tests/time/timeline.test.cpp
+    tests/tools/lazy.test.cpp
+    tests/tools/pairs.test.cpp
+    tests/tools/string-tools.test.cpp
 )
 add_executable(runTests ${TEST_FILES})
 target_link_libraries(
@@ -573,6 +573,6 @@ endfunction()
 copy_and_install("lib/pocketsphinx-rev13216/model/en-us/*" "res/sphinx")
 copy_and_install("lib/cmusphinx-en-us-5.2/*" "res/sphinx/acoustic-model")
 
-copy_and_install("tests/resources/*" "tests/resources")
+copy_and_install("tests/audio/resources/*" "tests/audio/resources")
 
 install(TARGETS rhubarb RUNTIME DESTINATION .)

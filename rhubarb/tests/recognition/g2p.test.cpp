@@ -1,6 +1,6 @@
-#include <gmock/gmock.h>
-
 #include "recognition/g2p.h"
+
+#include <gmock/gmock.h>
 
 using namespace testing;
 using std::pair;
