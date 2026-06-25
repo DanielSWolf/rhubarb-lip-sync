@@ -66,92 +66,6 @@ target_include_directories(cppFormat SYSTEM PUBLIC "lib/cppformat")
 target_compile_options(cppFormat PRIVATE ${disableWarningsFlags})
 set_target_properties(cppFormat PROPERTIES FOLDER lib)
 
-# ... sphinxbase
-file(GLOB_RECURSE sphinxbaseFiles "lib/sphinxbase-rev13216/src/libsphinxbase/*.c")
-add_library(sphinxbase ${sphinxbaseFiles})
-target_include_directories(
-    sphinxbase
-    SYSTEM
-    PUBLIC "lib/sphinxbase-rev13216/include" "lib/sphinxbase-rev13216/src" "lib/sphinx_config"
-)
-target_compile_options(sphinxbase PRIVATE ${disableWarningsFlags})
-target_compile_definitions(sphinxbase PUBLIC __SPHINXBASE_EXPORT_H__=1 SPHINXBASE_EXPORT=) # Compile as static lib
-set_target_properties(sphinxbase PROPERTIES FOLDER lib)
-
-# ... PocketSphinx
-file(GLOB pocketSphinxFiles "lib/pocketsphinx-rev13216/src/libpocketsphinx/*.c")
-add_library(pocketSphinx ${pocketSphinxFiles})
-target_include_directories(
-    pocketSphinx
-    SYSTEM
-    PUBLIC "lib/pocketsphinx-rev13216/include" "lib/pocketsphinx-rev13216/src/libpocketsphinx"
-)
-target_link_libraries(pocketSphinx sphinxbase)
-target_compile_options(pocketSphinx PRIVATE ${disableWarningsFlags})
-target_compile_definitions(pocketSphinx PUBLIC __POCKETSPHINX_EXPORT_H__=1 POCKETSPHINX_EXPORT=) # Compile as static lib
-set_target_properties(pocketSphinx PROPERTIES FOLDER lib)
-
-# ... TCLAP
-include_directories(SYSTEM "lib/tclap-1.2.1/include")
-
-# ... Google Test
-set(INSTALL_GTEST OFF) # Prevent library files from ending up in our artifacts
-FetchContent_Declare(
-    googletest
-    GIT_REPOSITORY https://github.com/google/googletest.git
-    GIT_TAG v1.16.0
-)
-# For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
-target_compile_options(gmock PRIVATE ${disableWarningsFlags})
-set_target_properties(gmock PROPERTIES FOLDER lib)
-target_compile_options(gmock_main PRIVATE ${disableWarningsFlags})
-set_target_properties(gmock_main PROPERTIES FOLDER lib)
-target_compile_options(gtest PRIVATE ${disableWarningsFlags})
-set_target_properties(gtest PROPERTIES FOLDER lib)
-target_compile_options(gtest_main PRIVATE ${disableWarningsFlags})
-set_target_properties(gtest_main PROPERTIES FOLDER lib)
-
-# ... GSL
-include_directories(SYSTEM "lib/gsl/include")
-
-# ... WebRTC
-set(webRtcFiles
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/cross_correlation.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/division_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/downsample_fast.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/energy.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/get_scaling_square.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/min_max_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_48khz.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_by_2_internal.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_fractional.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_init.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_inl.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/vector_scaling_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_core.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_filterbank.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_gmm.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_sp.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/webrtc_vad.c
-)
-add_library(webRtc ${webRtcFiles})
-target_include_directories(webRtc SYSTEM PUBLIC "lib/webrtc-8d2248ff")
-target_compile_options(webRtc PRIVATE ${disableWarningsFlags})
-if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
-    target_compile_options(webRtc PRIVATE -pthread -lpthread)
-endif()
-if(NOT WIN32)
-    target_compile_definitions(webRtc PRIVATE WEBRTC_POSIX)
-endif()
-set_target_properties(webRtc PROPERTIES FOLDER lib)
-
-# ... whereami
-add_library(whereami lib/whereami/src/whereami.c)
-target_include_directories(whereami SYSTEM PUBLIC "lib/whereami/src")
-set_target_properties(whereami PROPERTIES FOLDER lib)
-
 # ... Flite
 set(fliteFiles
     lib/flite-1.4/lang/cmulex/cmu_lex.c
@@ -217,11 +131,101 @@ target_include_directories(flite SYSTEM PUBLIC "lib/flite-1.4/include" "lib/flit
 target_compile_options(flite PRIVATE ${disableWarningsFlags})
 set_target_properties(flite PROPERTIES FOLDER lib)
 
+# ... Google Test
+set(INSTALL_GTEST OFF) # Prevent library files from ending up in our artifacts
+FetchContent_Declare(
+    googletest
+    GIT_REPOSITORY https://github.com/google/googletest.git
+    GIT_TAG v1.16.0
+)
+# For Windows: Prevent overriding the parent project's compiler/linker settings
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+target_compile_options(gmock PRIVATE ${disableWarningsFlags})
+set_target_properties(gmock PROPERTIES FOLDER lib)
+target_compile_options(gmock_main PRIVATE ${disableWarningsFlags})
+set_target_properties(gmock_main PROPERTIES FOLDER lib)
+target_compile_options(gtest PRIVATE ${disableWarningsFlags})
+set_target_properties(gtest PROPERTIES FOLDER lib)
+target_compile_options(gtest_main PRIVATE ${disableWarningsFlags})
+set_target_properties(gtest_main PROPERTIES FOLDER lib)
+
+# ... GSL
+include_directories(SYSTEM "lib/gsl/include")
+
+# ... libogg
+add_library(
+    libogg
+    lib/libogg-1.3.3/include/ogg/ogg.h
+    lib/libogg-1.3.3/src/bitwise.c
+    lib/libogg-1.3.3/src/framing.c
+)
+target_include_directories(libogg SYSTEM PUBLIC "lib/libogg-1.3.3/include")
+target_compile_options(libogg PRIVATE ${disableWarningsFlags})
+set_target_properties(libogg PROPERTIES FOLDER lib)
+
+# ... libvorbis
+add_library(
+    libvorbis
+    lib/libvorbis-1.3.6/include/vorbis/vorbisfile.h
+    lib/libvorbis-1.3.6/lib/bitrate.c
+    lib/libvorbis-1.3.6/lib/block.c
+    lib/libvorbis-1.3.6/lib/codebook.c
+    lib/libvorbis-1.3.6/lib/envelope.c
+    lib/libvorbis-1.3.6/lib/floor0.c
+    lib/libvorbis-1.3.6/lib/floor1.c
+    lib/libvorbis-1.3.6/lib/info.c
+    lib/libvorbis-1.3.6/lib/lpc.c
+    lib/libvorbis-1.3.6/lib/lsp.c
+    lib/libvorbis-1.3.6/lib/mapping0.c
+    lib/libvorbis-1.3.6/lib/mdct.c
+    lib/libvorbis-1.3.6/lib/psy.c
+    lib/libvorbis-1.3.6/lib/registry.c
+    lib/libvorbis-1.3.6/lib/res0.c
+    lib/libvorbis-1.3.6/lib/sharedbook.c
+    lib/libvorbis-1.3.6/lib/smallft.c
+    lib/libvorbis-1.3.6/lib/synthesis.c
+    lib/libvorbis-1.3.6/lib/vorbisfile.c
+    lib/libvorbis-1.3.6/lib/window.c
+)
+target_include_directories(libvorbis SYSTEM PUBLIC "lib/libvorbis-1.3.6/include")
+target_link_libraries(libvorbis libogg)
+target_compile_options(libvorbis PRIVATE ${disableWarningsFlags})
+set_target_properties(libvorbis PROPERTIES FOLDER lib)
+
+# ... PocketSphinx
+file(GLOB pocketSphinxFiles "lib/pocketsphinx-rev13216/src/libpocketsphinx/*.c")
+add_library(pocketSphinx ${pocketSphinxFiles})
+target_include_directories(
+    pocketSphinx
+    SYSTEM
+    PUBLIC "lib/pocketsphinx-rev13216/include" "lib/pocketsphinx-rev13216/src/libpocketsphinx"
+)
+target_link_libraries(pocketSphinx sphinxbase)
+target_compile_options(pocketSphinx PRIVATE ${disableWarningsFlags})
+target_compile_definitions(pocketSphinx PUBLIC __POCKETSPHINX_EXPORT_H__=1 POCKETSPHINX_EXPORT=) # Compile as static lib
+set_target_properties(pocketSphinx PROPERTIES FOLDER lib)
+
+# ... sphinxbase
+file(GLOB_RECURSE sphinxbaseFiles "lib/sphinxbase-rev13216/src/libsphinxbase/*.c")
+add_library(sphinxbase ${sphinxbaseFiles})
+target_include_directories(
+    sphinxbase
+    SYSTEM
+    PUBLIC "lib/sphinxbase-rev13216/include" "lib/sphinxbase-rev13216/src" "lib/sphinx_config"
+)
+target_compile_options(sphinxbase PRIVATE ${disableWarningsFlags})
+target_compile_definitions(sphinxbase PUBLIC __SPHINXBASE_EXPORT_H__=1 SPHINXBASE_EXPORT=) # Compile as static lib
+set_target_properties(sphinxbase PROPERTIES FOLDER lib)
+
+# ... TCLAP
+include_directories(SYSTEM "lib/tclap-1.2.1/include")
+
 # ... UTF8-CPP
-add_library(utfcpp lib/header-only.c lib/utfcpp-2.3.5/source/utf8.h)
-target_include_directories(utfcpp SYSTEM PUBLIC "lib/utfcpp-2.3.5/source")
-target_compile_options(utfcpp PRIVATE ${disableWarningsFlags})
-set_target_properties(utfcpp PROPERTIES FOLDER lib)
+add_library(utf8cpp lib/header-only.c lib/utf8cpp-2.3.5/source/utf8.h)
+target_include_directories(utf8cpp SYSTEM PUBLIC "lib/utf8cpp-2.3.5/source")
+target_compile_options(utf8cpp PRIVATE ${disableWarningsFlags})
+set_target_properties(utf8cpp PROPERTIES FOLDER lib)
 
 # ... utf8proc
 add_library(utf8proc lib/utf8proc-2.2.0/utf8proc.c lib/utf8proc-2.2.0/utf8proc.h)
@@ -230,45 +234,43 @@ target_compile_options(utf8proc PRIVATE ${disableWarningsFlags})
 target_compile_definitions(utf8proc PUBLIC UTF8PROC_STATIC=1) # Compile as static lib
 set_target_properties(utf8proc PROPERTIES FOLDER lib)
 
-# ... Ogg
-add_library(
-    ogg
-    lib/ogg-1.3.3/include/ogg/ogg.h
-    lib/ogg-1.3.3/src/bitwise.c
-    lib/ogg-1.3.3/src/framing.c
+# ... WebRTC
+set(webRtcFiles
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/cross_correlation.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/division_operations.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/downsample_fast.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/energy.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/get_scaling_square.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/min_max_operations.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_48khz.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_by_2_internal.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_fractional.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_init.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_inl.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/vector_scaling_operations.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_core.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_filterbank.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_gmm.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_sp.c
+    lib/webrtc-8d2248ff/webrtc/common_audio/vad/webrtc_vad.c
 )
-target_include_directories(ogg SYSTEM PUBLIC "lib/ogg-1.3.3/include")
-target_compile_options(ogg PRIVATE ${disableWarningsFlags})
-set_target_properties(ogg PROPERTIES FOLDER lib)
+add_library(webRtc ${webRtcFiles})
+target_include_directories(webRtc SYSTEM PUBLIC "lib/webrtc-8d2248ff")
+target_compile_options(webRtc PRIVATE ${disableWarningsFlags})
+if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
+    target_compile_options(webRtc PRIVATE -pthread -lpthread)
+endif()
+if(NOT WIN32)
+    target_compile_definitions(webRtc PRIVATE WEBRTC_POSIX)
+endif()
+set_target_properties(webRtc PROPERTIES FOLDER lib)
 
-# ... Vorbis
-add_library(
-    vorbis
-    lib/vorbis-1.3.6/include/vorbis/vorbisfile.h
-    lib/vorbis-1.3.6/lib/bitrate.c
-    lib/vorbis-1.3.6/lib/block.c
-    lib/vorbis-1.3.6/lib/codebook.c
-    lib/vorbis-1.3.6/lib/envelope.c
-    lib/vorbis-1.3.6/lib/floor0.c
-    lib/vorbis-1.3.6/lib/floor1.c
-    lib/vorbis-1.3.6/lib/info.c
-    lib/vorbis-1.3.6/lib/lpc.c
-    lib/vorbis-1.3.6/lib/lsp.c
-    lib/vorbis-1.3.6/lib/mapping0.c
-    lib/vorbis-1.3.6/lib/mdct.c
-    lib/vorbis-1.3.6/lib/psy.c
-    lib/vorbis-1.3.6/lib/registry.c
-    lib/vorbis-1.3.6/lib/res0.c
-    lib/vorbis-1.3.6/lib/sharedbook.c
-    lib/vorbis-1.3.6/lib/smallft.c
-    lib/vorbis-1.3.6/lib/synthesis.c
-    lib/vorbis-1.3.6/lib/vorbisfile.c
-    lib/vorbis-1.3.6/lib/window.c
-)
-target_include_directories(vorbis SYSTEM PUBLIC "lib/vorbis-1.3.6/include")
-target_link_libraries(vorbis ogg)
-target_compile_options(vorbis PRIVATE ${disableWarningsFlags})
-set_target_properties(vorbis PROPERTIES FOLDER lib)
+# ... whereami
+add_library(whereami lib/whereami/src/whereami.c)
+target_include_directories(whereami SYSTEM PUBLIC "lib/whereami/src")
+set_target_properties(whereami PROPERTIES FOLDER lib)
+
+################################################################################
 
 # Define Rhubarb libraries
 
@@ -329,7 +331,7 @@ target_include_directories(rhubarb-audio PRIVATE "src/audio")
 target_link_libraries(
     rhubarb-audio
     webRtc
-    vorbis
+    libvorbis
     rhubarb-logging
     rhubarb-time
     rhubarb-tools
@@ -475,7 +477,7 @@ add_library(
     src/tools/tuple-hash.h
 )
 target_include_directories(rhubarb-tools PRIVATE "src/tools")
-target_link_libraries(rhubarb-tools cppFormat whereami utfcpp utf8proc)
+target_link_libraries(rhubarb-tools cppFormat whereami utf8cpp utf8proc)
 
 # Define Rhubarb executable
 add_executable(
