@@ -23,7 +23,7 @@
 #include "logging/sinks.h"
 #include "recognition/phonetic-recognizer.h"
 #include "recognition/pocket-sphinx-recognizer.h"
-#include "recognizer-type.h"
+#include "recognizer-kind.h"
 #include "semantic-entries.h"
 #include "sinks/machine-readable-stderr-sink.h"
 #include "sinks/nice-stderr-sink.h"
@@ -63,7 +63,7 @@ struct ArgTraits<ExportFormat> {
 };
 
 template <>
-struct ArgTraits<RecognizerType> {
+struct ArgTraits<RecognizerKind> {
     typedef ValueLike ValueCategory;
 };
 } // namespace TCLAP
@@ -77,10 +77,10 @@ shared_ptr<logging::Sink> createFileSink(const path& path, logging::Level minLev
     return make_shared<logging::LevelFilter>(FileSink, minLevel);
 }
 
-unique_ptr<Recognizer> createRecognizer(RecognizerType recognizerType) {
-    switch (recognizerType) {
-        case RecognizerType::PocketSphinx: return make_unique<PocketSphinxRecognizer>();
-        case RecognizerType::Phonetic: return make_unique<PhoneticRecognizer>();
+unique_ptr<Recognizer> createRecognizer(RecognizerKind recognizerKind) {
+    switch (recognizerKind) {
+        case RecognizerKind::PocketSphinx: return make_unique<PocketSphinxRecognizer>();
+        case RecognizerKind::Phonetic: return make_unique<PhoneticRecognizer>();
         default: throw std::runtime_error("Unknown recognizer.");
     }
 }
@@ -236,14 +236,14 @@ int main(int argc, char* argv[]) {
         cmd
     );
 
-    auto recognizerTypes = vector<RecognizerType>(RecognizerTypeConverter::get().getValues());
-    tclap::ValuesConstraint<RecognizerType> recognizerConstraint(recognizerTypes);
-    tclap::ValueArg<RecognizerType> recognizerType(
+    auto recognizerKinds = vector<RecognizerKind>(RecognizerKindConverter::get().getValues());
+    tclap::ValuesConstraint<RecognizerKind> recognizerConstraint(recognizerKinds);
+    tclap::ValueArg<RecognizerKind> recognizerKind(
         "r",
         "recognizer",
         "The dialog recognizer.",
         false,
-        RecognizerType::PocketSphinx,
+        RecognizerKind::PocketSphinx,
         &recognizerConstraint,
         cmd
     );
@@ -308,7 +308,7 @@ int main(int argc, char* argv[]) {
                 inputFilePath,
                 dialogFile.isSet() ? readUtf8File(u8path(dialogFile.getValue()))
                                    : optional<string>(),
-                *createRecognizer(recognizerType.getValue()),
+                *createRecognizer(recognizerKind.getValue()),
                 targetShapeSet,
                 maxThreadCount.getValue(),
                 progressSink
