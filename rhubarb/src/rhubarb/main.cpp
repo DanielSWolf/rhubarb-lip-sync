@@ -6,6 +6,8 @@
 #include <boost/utility/in_place_factory.hpp>
 #include <fstream>
 #include <iostream>
+#include <nowide/args.hpp>
+#include <nowide/iostream.hpp>
 
 #include "animation/target-shape-set.h"
 #include "core/app-info.h"
@@ -111,17 +113,23 @@ ShapeSet getTargetShapeSet(const string& extendedShapesString) {
     return result;
 }
 
-int main(int platformArgc, char* platformArgv[]) {
+int main(int argc, char* argv[]) {
     // Set up default logging so early errors are printed to stdout
     const logging::Level defaultMinStderrLevel = logging::Level::Error;
     shared_ptr<logging::Sink> defaultSink = make_shared<NiceStderrSink>(defaultMinStderrLevel);
     logging::addSink(defaultSink);
 
     // Make sure the console uses UTF-8 on all platforms including Windows
-    useUtf8ForConsole();
+    std::cout.rdbuf(nowide::cout.rdbuf());
+    std::cerr.rdbuf(nowide::cerr.rdbuf());
+    auto flushStreams = gsl::finally([&]() {
+        std::cout.flush();
+        std::cerr.flush();
+    });
 
     // Convert command-line arguments to UTF-8
-    const vector<string> args = argsToUtf8(platformArgc, platformArgv);
+    nowide::args utf8Args(argc, argv);
+    const vector<string> args(argv, argv + argc);
 
     // Define command-line parameters
     const char argumentValueSeparator = ' ';
