@@ -3,6 +3,9 @@ cmake_minimum_required(VERSION 4.3)
 include(FetchContent)
 include("../app-info.cmake")
 
+# Exclude nowide tests from solution
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+
 # Support legacy OS X versions
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minimum OS X deployment version")
 
@@ -192,6 +195,15 @@ target_include_directories(libvorbis SYSTEM PUBLIC "lib/libvorbis-1.3.6/include"
 target_link_libraries(libvorbis libogg)
 target_compile_options(libvorbis PRIVATE ${disableWarningsFlags})
 set_target_properties(libvorbis PROPERTIES FOLDER lib)
+
+# ... Nowide
+FetchContent_Declare(
+    nowide
+    GIT_REPOSITORY https://github.com/boostorg/nowide.git
+    # Latest standalone version from 2026-03-06
+    GIT_TAG cd27c932feef7ec2e93e45742a6d92fadda3b0d4
+)
+FetchContent_MakeAvailable(nowide)
 
 # ... PocketSphinx
 file(GLOB pocketSphinxFiles "lib/pocketsphinx-rev13216/src/libpocketsphinx/*.c")
@@ -497,7 +509,7 @@ add_executable(
     src/rhubarb/semantic-entries.h
 )
 target_include_directories(rhubarb PUBLIC "src/rhubarb")
-target_link_libraries(rhubarb rhubarb-exporters rhubarb-lib)
+target_link_libraries(rhubarb rhubarb-exporters rhubarb-lib nowide::nowide)
 target_compile_options(rhubarb PUBLIC ${enableWarningsFlags})
 
 # Define test project
