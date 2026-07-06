@@ -503,8 +503,8 @@ add_executable(
     src/rhubarb/main.cpp
     src/rhubarb/export-format.cpp
     src/rhubarb/export-format.h
-    src/rhubarb/recognizer-type.cpp
-    src/rhubarb/recognizer-type.h
+    src/rhubarb/recognizer-kind.cpp
+    src/rhubarb/recognizer-kind.h
     src/rhubarb/semantic-entries.cpp
     src/rhubarb/semantic-entries.h
 )
