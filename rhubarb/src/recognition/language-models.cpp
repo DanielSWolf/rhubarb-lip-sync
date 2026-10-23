@@ -2,10 +2,10 @@
 
 #include <gsl_util.h>
 
-#include <boost/range/adaptor/map.hpp>
 #include <cmath>
 #include <fstream>
 #include <map>
+#include <ranges>
 #include <regex>
 #include <tuple>
 #include <vector>
@@ -21,6 +21,7 @@ using std::string;
 using std::tuple;
 using std::vector;
 using std::filesystem::path;
+using std::views::keys;
 
 using Unigram = string;
 using Bigram = tuple<string, string>;
@@ -101,9 +102,9 @@ map<Unigram, double> getUnigramBackoffWeights(
     const double discountMass
 ) {
     map<Unigram, double> unigramBackoffWeights;
-    for (const Unigram& unigram : unigramCounts | boost::adaptors::map_keys) {
+    for (const Unigram& unigram : unigramCounts | keys) {
         double denominator = 1;
-        for (const Bigram& bigram : bigramCounts | boost::adaptors::map_keys) {
+        for (const Bigram& bigram : bigramCounts | keys) {
             if (get<0>(bigram) == unigram) {
                 denominator -= unigramProbabilities.at(get<1>(bigram));
             }
@@ -120,9 +121,9 @@ map<Bigram, double> getBigramBackoffWeights(
     const double discountMass
 ) {
     map<Bigram, double> bigramBackoffWeights;
-    for (const Bigram& bigram : bigramCounts | boost::adaptors::map_keys) {
+    for (const Bigram& bigram : bigramCounts | keys) {
         double denominator = 1;
-        for (const Trigram& trigram : trigramCounts | boost::adaptors::map_keys) {
+        for (const Trigram& trigram : trigramCounts | keys) {
             if (Bigram(get<0>(trigram), get<1>(trigram)) == bigram) {
                 denominator -= bigramProbabilities.at(Bigram(get<1>(trigram), get<2>(trigram)));
             }
@@ -163,7 +164,7 @@ void createLanguageModelFile(const vector<string>& words, const path& filePath) 
     file.setf(std::ios::fixed, std::ios::floatfield);
     file.precision(4);
     file << "\\1-grams:" << endl;
-    for (const Unigram& unigram : unigramCounts | boost::adaptors::map_keys) {
+    for (const Unigram& unigram : unigramCounts | keys) {
         file
             << log10(unigramProbabilities.at(unigram))
             << " "
@@ -175,7 +176,7 @@ void createLanguageModelFile(const vector<string>& words, const path& filePath) 
     file << endl;
 
     file << "\\2-grams:" << endl;
-    for (const Bigram& bigram : bigramCounts | boost::adaptors::map_keys) {
+    for (const Bigram& bigram : bigramCounts | keys) {
         file
             << log10(bigramProbabilities.at(bigram))
             << " "
@@ -189,7 +190,7 @@ void createLanguageModelFile(const vector<string>& words, const path& filePath) 
     file << endl;
 
     file << "\\3-grams:" << endl;
-    for (const Trigram& trigram : trigramCounts | boost::adaptors::map_keys) {
+    for (const Trigram& trigram : trigramCounts | keys) {
         file
             << log10(trigramProbabilities.at(trigram))
             << " "

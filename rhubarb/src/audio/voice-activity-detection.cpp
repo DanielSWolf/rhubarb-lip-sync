@@ -4,7 +4,7 @@
 #include <webrtc/common_audio/vad/include/webrtc_vad.h>
 #include <webrtc/common_audio/vad/vad_core.h>
 
-#include <boost/range/adaptor/transformed.hpp>
+#include <ranges>
 
 #include "dc-offset.h"
 #include "logging/logging.h"
@@ -13,11 +13,11 @@
 #include "tools/pairs.h"
 #include "tools/parallel.h"
 
-using boost::adaptors::transformed;
 using fmt::format;
 using std::runtime_error;
 using std::unique_ptr;
 using std::vector;
+using std::views::transform;
 
 JoiningBoundedTimeline<void> detectVoiceActivity(
     const AudioClip& inputAudioClip, ProgressSink& progressSink
@@ -84,7 +84,7 @@ JoiningBoundedTimeline<void> detectVoiceActivity(
         "Found {} sections of voice activity: {}",
         activity.size(),
         join(
-            activity | transformed([](const Timed<void>& t) {
+            activity | transform([](const Timed<void>& t) {
                 return format("{0}-{1}", t.getStart(), t.getEnd());
             }),
             ", "

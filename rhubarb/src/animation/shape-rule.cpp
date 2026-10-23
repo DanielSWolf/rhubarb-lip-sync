@@ -1,25 +1,24 @@
 #include "shape-rule.h"
 
-#include <boost/range/adaptor/transformed.hpp>
 #include <optional>
+#include <ranges>
 #include <utility>
 
 #include "time/continuous-timeline.h"
 
-using boost::adaptors::transformed;
 using std::optional;
+using std::views::transform;
 
 template <typename T, bool AutoJoin>
 ContinuousTimeline<optional<T>, AutoJoin> boundedTimelinetoContinuousOptional(
     const BoundedTimeline<T, AutoJoin>& timeline
 ) {
-    return {
-        timeline.getRange(),
-        std::nullopt,
-        timeline | transformed([](const Timed<T>& timedValue) {
-            return Timed<optional<T>>(timedValue.getTimeRange(), timedValue.getValue());
-        })
-    };
+    return {timeline.getRange(), std::nullopt, timeline | transform([](const Timed<T>& timedValue) {
+                                                   return Timed<optional<T>>(
+                                                       timedValue.getTimeRange(),
+                                                       timedValue.getValue()
+                                                   );
+                                               })};
 }
 
 ShapeRule::ShapeRule(ShapeSet shapeSet, optional<Phone> phone, TimeRange phoneTiming) :
