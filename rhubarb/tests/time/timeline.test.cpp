@@ -305,11 +305,11 @@ TEST(Timeline, indexer_get) {
         }
         if (expectedValues[t.count()]) {
             {
-                const int& actual = timeline[t];
+                const int& actual = timeline[t].getValue();
                 EXPECT_EQ(*expectedValues[t.count()], actual);
             }
             {
-                int actual = timeline[t];
+                int actual = timeline[t].getValue();
                 EXPECT_EQ(*expectedValues[t.count()], actual);
             }
         }

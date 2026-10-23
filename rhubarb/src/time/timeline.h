@@ -3,6 +3,7 @@
 #include <functional>
 #include <optional>
 #include <set>
+#include <stdexcept>
 #include <type_traits>
 
 #include "timed.h"
@@ -59,12 +60,13 @@ public:
     public:
         operator std::optional<T>() const {
             auto optional = timeline.get(time);
-            return optional ? optional->getValue() : std::optional<T>();
+            return optional ? std::optional<T>(optional->get().getValue()) : std::nullopt;
         }
 
-        operator const T&() const {
+        const T& getValue() const {
             auto optional = timeline.get(time);
-            assert(optional);
+            if (!optional) throw std::out_of_range("No element at this time.");
+
             return optional->get().getValue();
         }
 
