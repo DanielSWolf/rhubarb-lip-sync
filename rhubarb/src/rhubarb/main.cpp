@@ -2,12 +2,12 @@
 #include <gsl_util.h>
 #include <tclap/CmdLine.h>
 
-#include <boost/range/adaptor/transformed.hpp>
 #include <boost/utility/in_place_factory.hpp>
 #include <fstream>
 #include <iostream>
 #include <nowide/args.hpp>
 #include <nowide/iostream.hpp>
+#include <ranges>
 
 #include "animation/target-shape-set.h"
 #include "core/app-info.h"
@@ -36,7 +36,6 @@
 #include "tools/string-tools.h"
 #include "tools/text-files.h"
 
-using boost::adaptors::transformed;
 using std::exception;
 using std::make_shared;
 using std::make_unique;
@@ -47,6 +46,7 @@ using std::unique_ptr;
 using std::vector;
 using std::filesystem::path;
 using std::filesystem::u8path;
+using std::views::transform;
 
 namespace tclap = TCLAP;
 
@@ -294,7 +294,7 @@ int main(int argc, char* argv[]) {
         logging::log(StartEntry(inputFilePath));
         logging::debugFormat(
             "Command line: {}",
-            join(args | transformed([](string arg) { return fmt::format("\"{}\"", arg); }), " ")
+            join(args | transform([](string arg) { return fmt::format("\"{}\"", arg); }), " ")
         );
 
         try {
