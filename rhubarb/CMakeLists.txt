@@ -279,7 +279,17 @@ target_compile_definitions(sphinxbase PUBLIC __SPHINXBASE_EXPORT_H__=1 SPHINXBAS
 set_target_properties(sphinxbase PROPERTIES FOLDER lib)
 
 # ... TCLAP
-include_directories(SYSTEM "lib/tclap-1.2.1/include")
+FetchContent_Declare(
+    tclap
+    GIT_REPOSITORY https://git.code.sf.net/p/tclap/code
+    tclap-code
+    # Latest commit on the 1.6 branch
+    GIT_TAG b6d7c35c21758e4b79d6ae1c0453fd35147eb6d3
+    EXCLUDE_FROM_ALL # Don't build examples, tests, or documentation
+)
+FetchContent_MakeAvailable(tclap)
+# Treat TCLAP's headers as system headers, like those of our other third-party libraries
+target_include_directories(TCLAP SYSTEM INTERFACE "$<BUILD_INTERFACE:${tclap_SOURCE_DIR}/include>")
 
 # ... UTF8-CPP
 add_library(utf8cpp lib/header-only.c lib/utf8cpp-2.3.5/source/utf8.h)
@@ -540,7 +550,7 @@ add_library(
     src/tools/tuple-hash.h
 )
 target_include_directories(rhubarb-tools PRIVATE "src/tools")
-target_link_libraries(rhubarb-tools cppFormat whereami utf8cpp utf8proc)
+target_link_libraries(rhubarb-tools cppFormat whereami utf8cpp utf8proc TCLAP)
 
 # Define Rhubarb executable
 add_executable(
@@ -560,7 +570,7 @@ add_executable(
     src/rhubarb/semantic-entries.h
 )
 target_include_directories(rhubarb PUBLIC "src/rhubarb")
-target_link_libraries(rhubarb rhubarb-exporters rhubarb-lib nowide::nowide)
+target_link_libraries(rhubarb rhubarb-exporters rhubarb-lib nowide::nowide TCLAP)
 target_compile_options(rhubarb PUBLIC ${enableWarningsFlags})
 
 # Define test project

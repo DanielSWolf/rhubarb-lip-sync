@@ -135,7 +135,8 @@ int main(int argc, char* argv[]) {
     const char argumentValueSeparator = ' ';
     tclap::CmdLine cmd(appName, argumentValueSeparator, appVersion);
     cmd.setExceptionHandling(false);
-    cmd.setOutput(new NiceCmdLineOutput());
+    NiceCmdLineOutput niceCmdLineOutput;
+    cmd.setOutput(&niceCmdLineOutput);
 
     tclap::ValueArg<string> outputFileName(
         "o", "output", "The output file path.", false, string(), "string", cmd
@@ -338,7 +339,7 @@ int main(int argc, char* argv[]) {
         return 0;
     } catch (tclap::ArgException& e) {
         // Error parsing command-line args.
-        cmd.getOutput()->failure(cmd, e);
+        niceCmdLineOutput.failure(cmd, e);
         logging::log(FailureEntry("Invalid command line."));
         return 1;
     } catch (tclap::ExitException&) {
