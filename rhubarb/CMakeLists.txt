@@ -266,6 +266,12 @@ target_compile_options(pocketSphinx PRIVATE ${disableWarningsFlags})
 target_compile_definitions(pocketSphinx PUBLIC __POCKETSPHINX_EXPORT_H__=1 POCKETSPHINX_EXPORT=) # Compile as static lib
 set_target_properties(pocketSphinx PROPERTIES FOLDER lib)
 
+# ... pugixml
+FetchContent_Declare(pugixml GIT_REPOSITORY https://github.com/zeux/pugixml.git GIT_TAG v1.16)
+FetchContent_MakeAvailable(pugixml)
+target_compile_options(pugixml-static PRIVATE ${disableWarningsFlags})
+set_target_properties(pugixml-static PROPERTIES FOLDER lib)
+
 # ... sphinxbase
 file(GLOB_RECURSE sphinxbaseFiles "lib/sphinxbase-rev13216/src/libsphinxbase/*.c")
 add_library(sphinxbase ${sphinxbaseFiles})
@@ -439,7 +445,13 @@ add_library(
     src/exporters/xml-exporter.h
 )
 target_include_directories(rhubarb-exporters PRIVATE "src/exporters")
-target_link_libraries(rhubarb-exporters rhubarb-animation rhubarb-core rhubarb-time)
+target_link_libraries(
+    rhubarb-exporters
+    pugixml::pugixml
+    rhubarb-animation
+    rhubarb-core
+    rhubarb-time
+)
 
 # ... rhubarb-lib
 add_library(rhubarb-lib src/lib/rhubarb-lib.cpp src/lib/rhubarb-lib.h)

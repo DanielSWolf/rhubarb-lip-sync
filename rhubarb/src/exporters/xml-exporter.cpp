@@ -1,39 +1,30 @@
 #include "xml-exporter.h"
 
-#include <boost/property_tree/ptree.hpp>
-#include <boost/property_tree/xml_parser.hpp>
-#include <boost/version.hpp>
+#include <pugixml.hpp>
 
 #include "exporter-tools.h"
 
-using boost::property_tree::ptree;
-using std::string;
-
 void XmlExporter::exportAnimation(const ExporterInput& input, std::ostream& outputStream) {
-    ptree tree;
+    pugi::xml_document document;
 
     // Add metadata
-    tree.put("rhubarbResult.metadata.soundFile", absolute(input.inputFilePath).u8string());
-    tree.put(
-        "rhubarbResult.metadata.duration", formatDuration(input.animation.getRange().getDuration())
-    );
+    pugi::xml_node resultElement = document.append_child("rhubarbResult");
+    pugi::xml_node metadataElement = resultElement.append_child("metadata");
+
+    pugi::xml_node soundFileElement = metadataElement.append_child("soundFile");
+    soundFileElement.text().set(absolute(input.inputFilePath).u8string());
+
+    pugi::xml_node durationElement = metadataElement.append_child("duration");
+    durationElement.text().set(formatDuration(input.animation.getRange().getDuration()));
 
     // Add mouth cues
+    pugi::xml_node mouthCuesElement = resultElement.append_child("mouthCues");
     for (auto& timedShape : dummyShapeIfEmpty(input.animation, input.targetShapeSet)) {
-        ptree& mouthCueElement =
-            tree.add("rhubarbResult.mouthCues.mouthCue", timedShape.getValue());
-        mouthCueElement.put("<xmlattr>.start", formatDuration(timedShape.getStart()));
-        mouthCueElement.put("<xmlattr>.end", formatDuration(timedShape.getEnd()));
+        pugi::xml_node mouthCueElement = mouthCuesElement.append_child("mouthCue");
+        mouthCueElement.append_attribute("start").set_value(formatDuration(timedShape.getStart()));
+        mouthCueElement.append_attribute("end").set_value(formatDuration(timedShape.getEnd()));
+        mouthCueElement.text().set(ShapeConverter::get().toString(timedShape.getValue()));
     }
 
-#ifndef BOOST_VERSION // present in version.hpp
-#error "Could not detect Boost version."
-#endif
-
-#if BOOST_VERSION < 105600 // Support legacy syntax
-    using writer_setting = boost::property_tree::xml_writer_settings<char>;
-#else
-    using writer_setting = boost::property_tree::xml_writer_settings<string>;
-#endif
-    write_xml(outputStream, tree, writer_setting(' ', 2));
+    document.save(outputStream, "  ");
 }

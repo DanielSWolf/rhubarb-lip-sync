@@ -290,7 +290,7 @@ XML format is rather verbose. The following is the output for a person saying 'H
 
 [source,xml]
 ----
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0"?>
 <rhubarbResult>
   <metadata>
     <soundFile>C:\Users\Daniel\Desktop\av\hi\hi.wav</soundFile>
