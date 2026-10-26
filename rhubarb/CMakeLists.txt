@@ -96,12 +96,6 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 # Define libraries
 
-# ... Boost
-cmake_policy(SET CMP0167 OLD) # Use the legacy Boost CMake integration
-find_package(Boost 1.54 REQUIRED)
-include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
-link_libraries(Boost::headers) # Just about every project needs Boost, but just the headers
-
 # ... Flite
 set(fliteFiles
     lib/flite-1.4/lang/cmulex/cmu_lex.c
