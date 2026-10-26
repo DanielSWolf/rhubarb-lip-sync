@@ -300,10 +300,13 @@ FetchContent_MakeAvailable(tclap)
 target_include_directories(TCLAP SYSTEM INTERFACE "$<BUILD_INTERFACE:${tclap_SOURCE_DIR}/include>")
 
 # ... utf8proc
-add_library(utf8proc lib/utf8proc-2.2.0/utf8proc.c lib/utf8proc-2.2.0/utf8proc.h)
-target_include_directories(utf8proc SYSTEM PUBLIC "lib/utf8proc-2.2.0")
+FetchContent_Declare(
+    utf8proc
+    GIT_REPOSITORY https://github.com/JuliaStrings/utf8proc.git
+    GIT_TAG v2.12.0
+)
+FetchContent_MakeAvailable(utf8proc)
 target_compile_options(utf8proc PRIVATE ${disableWarningsFlags})
-target_compile_definitions(utf8proc PUBLIC UTF8PROC_STATIC=1) # Compile as static lib
 set_target_properties(utf8proc PROPERTIES FOLDER lib)
 
 # ... WebRTC

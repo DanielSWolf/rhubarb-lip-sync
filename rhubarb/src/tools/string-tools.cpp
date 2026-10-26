@@ -186,7 +186,7 @@ string normalizeUnicode(const string& s, NormalizationOptions options) {
     }
 
     string resultString(result, charCount);
-    free(result);
+    utf8proc_free(reinterpret_cast<utf8proc_uint8_t*>(result));
     return resultString;
 }
 
