@@ -1,7 +1,7 @@
 #include "table-printer.h"
 
 #include <algorithm>
-#include <boost/io/ios_state.hpp>
+#include <gsl/util>
 #include <iomanip>
 
 #include "string-tools.h"
@@ -52,8 +52,15 @@ void TablePrinter::printRow(initializer_list<string> columns) const {
         }
     }
 
-    // Save stream flags, restore them at end of scope
-    boost::io::ios_flags_saver ifs(*stream);
+    // Save stream state, restore it at end of scope
+    const auto flags = stream->flags();
+    const auto precision = stream->precision();
+    const auto fillChar = stream->fill();
+    auto restoreStreamState = gsl::finally([stream = this->stream, flags, precision, fillChar]() {
+        stream->flags(flags);
+        stream->precision(precision);
+        stream->fill(fillChar);
+    });
 
     // Print lines
     *stream << std::left;
