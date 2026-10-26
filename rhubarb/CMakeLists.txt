@@ -201,7 +201,8 @@ target_compile_options(gtest_main PRIVATE ${disableWarningsFlags})
 set_target_properties(gtest_main PROPERTIES FOLDER lib)
 
 # ... GSL
-include_directories(SYSTEM "lib/gsl/include")
+FetchContent_Declare(GSL GIT_REPOSITORY https://github.com/microsoft/GSL.git GIT_TAG v5.0.1)
+FetchContent_MakeAvailable(GSL)
 
 # ... libogg
 add_library(
@@ -412,6 +413,7 @@ target_link_libraries(
     rhubarb-logging
     rhubarb-time
     rhubarb-tools
+    Microsoft.GSL::GSL
 )
 
 # ... rhubarb-core
@@ -509,6 +511,7 @@ target_link_libraries(
     rhubarb-audio
     rhubarb-core
     rhubarb-logging
+    Microsoft.GSL::GSL
 )
 
 # ... rhubarb-time
@@ -559,7 +562,15 @@ add_library(
     src/tools/tuple-hash.h
 )
 target_include_directories(rhubarb-tools PRIVATE "src/tools")
-target_link_libraries(rhubarb-tools fmt::fmt whereami utf8cpp utf8proc TCLAP)
+target_link_libraries(
+    rhubarb-tools
+    fmt::fmt
+    whereami
+    utf8cpp
+    utf8proc
+    TCLAP
+    Microsoft.GSL::GSL
+)
 
 # Define Rhubarb executable
 add_executable(
@@ -579,7 +590,14 @@ add_executable(
     src/rhubarb/semantic-entries.h
 )
 target_include_directories(rhubarb PUBLIC "src/rhubarb")
-target_link_libraries(rhubarb rhubarb-exporters rhubarb-lib nowide::nowide TCLAP)
+target_link_libraries(
+    rhubarb
+    rhubarb-exporters
+    rhubarb-lib
+    nowide::nowide
+    TCLAP
+    Microsoft.GSL::GSL
+)
 target_compile_options(rhubarb PUBLIC ${enableWarningsFlags})
 
 # Define test project
