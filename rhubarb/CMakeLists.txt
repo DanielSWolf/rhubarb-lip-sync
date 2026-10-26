@@ -265,6 +265,15 @@ FetchContent_MakeAvailable(pugixml)
 target_compile_options(pugixml-static PRIVATE ${disableWarningsFlags})
 set_target_properties(pugixml-static PROPERTIES FOLDER lib)
 
+# ... simdutf
+set(SIMDUTF_TESTS OFF CACHE BOOL "" FORCE)
+set(SIMDUTF_TOOLS OFF CACHE BOOL "" FORCE)
+set(SIMDUTF_BENCHMARKS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(simdutf GIT_REPOSITORY https://github.com/simdutf/simdutf.git GIT_TAG v9.2.1)
+FetchContent_MakeAvailable(simdutf)
+target_compile_options(simdutf PRIVATE ${disableWarningsFlags})
+set_target_properties(simdutf PROPERTIES FOLDER lib)
+
 # ... sphinxbase
 file(GLOB_RECURSE sphinxbaseFiles "lib/sphinxbase-rev13216/src/libsphinxbase/*.c")
 add_library(sphinxbase ${sphinxbaseFiles})
@@ -289,12 +298,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(tclap)
 # Treat TCLAP's headers as system headers, like those of our other third-party libraries
 target_include_directories(TCLAP SYSTEM INTERFACE "$<BUILD_INTERFACE:${tclap_SOURCE_DIR}/include>")
-
-# ... UTF8-CPP
-add_library(utf8cpp lib/header-only.c lib/utf8cpp-2.3.5/source/utf8.h)
-target_include_directories(utf8cpp SYSTEM PUBLIC "lib/utf8cpp-2.3.5/source")
-target_compile_options(utf8cpp PRIVATE ${disableWarningsFlags})
-set_target_properties(utf8cpp PROPERTIES FOLDER lib)
 
 # ... utf8proc
 add_library(utf8proc lib/utf8proc-2.2.0/utf8proc.c lib/utf8proc-2.2.0/utf8proc.h)
@@ -559,7 +562,7 @@ target_link_libraries(
     rhubarb-tools
     fmt::fmt
     whereami
-    utf8cpp
+    simdutf::simdutf
     utf8proc
     TCLAP
     Microsoft.GSL::GSL

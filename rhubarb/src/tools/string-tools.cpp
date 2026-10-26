@@ -1,10 +1,11 @@
 #include "string-tools.h"
 
 #include <fmt/format.h>
-#include <utf8.h>
+#include <simdutf.h>
 #include <utf8proc.h>
 
 #include <regex>
+#include <stdexcept>
 
 using std::regex;
 using std::regex_replace;
@@ -118,7 +119,7 @@ vector<string> wrapString(const string& s, int lineLength, int hangingIndent) {
 }
 
 bool isValidUtf8(const string& s) {
-    return utf8::is_valid(s.begin(), s.end());
+    return simdutf::validate_utf8(s.data(), s.size());
 }
 
 wstring latin1ToWide(const string& s) {
@@ -192,8 +193,17 @@ string normalizeUnicode(const string& s, NormalizationOptions options) {
 string escapeJsonString(const string& s) {
     // JavaScript uses UTF-16 internally. As a result, character escaping in JSON strings is
     // UTF-16-based. Convert string to UTF-16
-    std::u16string utf16String;
-    utf8::utf8to16(s.begin(), s.end(), std::back_inserter(utf16String));
+    std::u16string utf16String(s.size(), u'\0');
+    const auto conversion =
+        simdutf::convert_utf8_to_utf16_with_errors(s.data(), s.size(), utf16String.data());
+    if (conversion.error != simdutf::error_code::SUCCESS) {
+        throw std::invalid_argument(
+            fmt::format(
+                "Cannot escape JSON string: invalid UTF-8 at byte offset {}.", conversion.count
+            )
+        );
+    }
+    utf16String.resize(conversion.count);
 
     string result;
     for (char16_t c : utf16String) {

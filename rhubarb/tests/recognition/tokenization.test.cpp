@@ -1,7 +1,7 @@
-﻿#include "recognition/tokenization.h"
+#include "recognition/tokenization.h"
 
 #include <gmock/gmock.h>
-#include <utf8.h>
+#include <simdutf.h>
 
 #include <regex>
 #include <unordered_set>
@@ -96,7 +96,8 @@ TEST(tokenizeText, wordsUseLimitedCharacters) {
     string input = "A naïve man called 晨 was having piña colada and crème brûlée.";
     for (char32_t c = 0; c <= 1000; ++c) {
         input.append(" ");
-        utf8::append(c, back_inserter(input));
+        char utf8Buffer[4];
+        input.append(utf8Buffer, simdutf::convert_utf32_to_utf8(&c, 1, utf8Buffer));
     }
 
     const regex legal("^[a-z']+$");
