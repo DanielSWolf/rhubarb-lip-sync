@@ -248,7 +248,7 @@ The [utf8proc](https://github.com/JuliaLang/utf8proc) library is released under 
 
 ### `[webrtc]` WebRTC
 
-The [WebRTC](https://chromium.googlesource.com/external/webrtc) library is released under the **3-clause BSD License**.
+The [WebRTC](https://webrtc.googlesource.com/src) library is released under the **3-clause BSD License**.
 
 > Copyright (c) 2011, The WebRTC project authors. All rights reserved.
 >
