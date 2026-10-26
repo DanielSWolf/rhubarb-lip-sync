@@ -1,9 +1,9 @@
 #pragma once
 
+#include <fmt/ostream.h>
 #include <utf8proc.h>
 
 #include <algorithm>
-#include <boost/lexical_cast.hpp>
 #include <string>
 #include <vector>
 
@@ -70,7 +70,7 @@ std::string join(T range, const std::string separator) {
     for (const auto& element : range) {
         if (!isFirst) result.append(separator);
         isFirst = false;
-        result.append(boost::lexical_cast<std::string>(element));
+        result.append(fmt::format("{}", fmt::streamed(element)));
     }
     return result;
 }

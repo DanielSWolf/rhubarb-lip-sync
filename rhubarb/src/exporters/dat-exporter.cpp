@@ -1,7 +1,5 @@
 #include "dat-exporter.h"
 
-#include <boost/lexical_cast.hpp>
-
 #include "animation/target-shape-set.h"
 
 using std::string;
@@ -71,8 +69,7 @@ void DatExporter::exportAnimation(const ExporterInput& input, std::ostream& outp
 }
 
 string DatExporter::toString(Shape shape) const {
-    return convertToPrestonBlair ? prestonBlairShapeNames.at(shape)
-                                 : boost::lexical_cast<std::string>(shape);
+    return convertToPrestonBlair ? prestonBlairShapeNames.at(shape) : fmt::format("{}", shape);
 }
 
 int DatExporter::toFrameNumber(centiseconds time) const {
