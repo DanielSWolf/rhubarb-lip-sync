@@ -1,5 +1,6 @@
 #include "pocket-sphinx-recognizer.h"
 
+#include <array>
 #include <gsl/util>
 #include <regex>
 
@@ -315,9 +316,6 @@ static Timeline<Phone> utteranceToPhones(
     }
 
     // Align the words' phones with speech
-#if BOOST_VERSION < 105600 // Support legacy syntax
-#define value_or get_value_or
-#endif
     Timeline<Phone> utterancePhones =
         getPhoneAlignment(wordIds, audioBuffer, decoder)
             .value_or(ContinuousTimeline<Phone>(clipSegment->getTruncatedRange(), Phone::Noise));

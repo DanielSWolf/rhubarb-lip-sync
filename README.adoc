@@ -390,7 +390,6 @@ To use Rhubarb Lip Sync on Windows, macOS, or Linux, you can just download the b
 * CMake 4.3 or later
 * A C{plus}{plus} compiler that supports C{plus}{plus}23 +
 (Rhubarb Lip Sync is regularly built using Visual Studio 2026, Xcode 26, GCC 15, and Clang 20.)
-* A current version of Boost
 * Node.js 24 or later
 * JDK 21 (for building Rhubarb for Spine)
 

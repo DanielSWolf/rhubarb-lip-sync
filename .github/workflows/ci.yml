@@ -22,10 +22,6 @@ jobs:
             compiler: clang
             publish: false
 
-    env:
-      BOOST_ROOT: ${{ github.workspace }}/lib/boost
-      BOOST_URL: https://sourceforge.net/projects/boost/files/boost/1.86.0/boost_1_86_0.tar.bz2/download
-
     steps:
       - name: Deactivate EOL conversion
         shell: bash
@@ -41,24 +37,6 @@ jobs:
       - name: Install NPM dependencies
         shell: bash
         run: npm install
-
-      - name: Restore Boost from cache
-        uses: actions/cache@v6
-        id: cache-boost
-        with:
-          path: ${{ env.BOOST_ROOT }}
-          key: ${{ env.BOOST_URL }}
-
-      - name: Download Boost
-        if: steps.cache-boost.outputs.cache-hit != 'true'
-        shell: bash
-        run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            # use forward slashes only
-            BOOST_ROOT=$(echo $BOOST_ROOT | sed 's/\\/\//g')
-          fi
-          mkdir -p $BOOST_ROOT
-          curl --insecure -L $BOOST_URL | tar -xj --strip-components=1 -C $BOOST_ROOT
 
       - name: Setup Java
         uses: actions/setup-java@v6
