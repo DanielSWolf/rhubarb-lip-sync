@@ -2,7 +2,6 @@
 #include <gsl_util.h>
 #include <tclap/CmdLine.h>
 
-#include <boost/utility/in_place_factory.hpp>
 #include <fstream>
 #include <iostream>
 #include <nowide/args.hpp>

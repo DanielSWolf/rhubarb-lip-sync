@@ -1,7 +1,5 @@
 #include "nice-stderr-sink.h"
 
-#include <boost/utility/in_place_factory.hpp>
-
 #include "logging/formatters.h"
 #include "logging/sinks.h"
 #include "semantic-entries.h"

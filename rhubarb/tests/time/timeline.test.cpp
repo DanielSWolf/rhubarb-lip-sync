@@ -2,7 +2,6 @@
 
 #include <gmock/gmock.h>
 
-#include <boost/optional/optional_io.hpp>
 #include <functional>
 
 using namespace testing;

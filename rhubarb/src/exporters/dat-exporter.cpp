@@ -40,7 +40,9 @@ DatExporter::DatExporter(
         for (Shape shape : targetShapeSet) {
             if (prestonBlairShapeNames.find(shape) == prestonBlairShapeNames.end()) {
                 throw std::runtime_error(
-                    fmt::format("Mouth shape {} cannot be converted to Preston Blair shape names.")
+                    fmt::format(
+                        "Mouth shape {} cannot be converted to Preston Blair shape names.", shape
+                    )
                 );
             }
         }
