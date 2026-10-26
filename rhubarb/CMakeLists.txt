@@ -284,27 +284,36 @@ target_compile_options(utf8proc PRIVATE ${disableWarningsFlags})
 set_target_properties(utf8proc PROPERTIES FOLDER lib)
 
 # ... WebRTC
+find_package(Git REQUIRED)
+
+set(WEBRTC_REPOSITORY https://webrtc.googlesource.com/src)
+set(WEBRTC_COMMIT dc61dafb76ac1c7d94d7fc9f9a511e41fdc509a0)
+FetchContent_Declare(
+    webrtc
+    DOWNLOAD_COMMAND
+        "${GIT_EXECUTABLE}" init <SOURCE_DIR> COMMAND "${GIT_EXECUTABLE}" -C <SOURCE_DIR> fetch
+        --depth 1 --no-tags "${WEBRTC_REPOSITORY}" "${WEBRTC_COMMIT}" COMMAND "${GIT_EXECUTABLE}" -C
+        <SOURCE_DIR> checkout --detach "${WEBRTC_COMMIT}"
+    UPDATE_COMMAND ""
+)
+FetchContent_MakeAvailable(webrtc)
+
 set(webRtcFiles
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/cross_correlation.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/division_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/downsample_fast.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/energy.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/get_scaling_square.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/min_max_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_48khz.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_by_2_internal.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/resample_fractional.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_init.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/spl_inl.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/signal_processing/vector_scaling_operations.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_core.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_filterbank.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_gmm.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/vad_sp.c
-    lib/webrtc-8d2248ff/webrtc/common_audio/vad/webrtc_vad.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/division_operations.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/energy.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/get_scaling_square.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/resample_48khz.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/resample_by_2_internal.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/resample_fractional.c
+    ${webrtc_SOURCE_DIR}/common_audio/signal_processing/spl_inl.c
+    ${webrtc_SOURCE_DIR}/common_audio/vad/vad_core.c
+    ${webrtc_SOURCE_DIR}/common_audio/vad/vad_filterbank.c
+    ${webrtc_SOURCE_DIR}/common_audio/vad/vad_gmm.c
+    ${webrtc_SOURCE_DIR}/common_audio/vad/vad_sp.c
+    ${webrtc_SOURCE_DIR}/common_audio/vad/webrtc_vad.c
 )
 add_library(webRtc ${webRtcFiles})
-target_include_directories(webRtc SYSTEM PUBLIC "lib/webrtc-8d2248ff")
+target_include_directories(webRtc SYSTEM PUBLIC "${webrtc_SOURCE_DIR}")
 target_compile_options(webRtc PRIVATE ${disableWarningsFlags})
 if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "GNU")
     target_compile_options(webRtc PRIVATE -pthread -lpthread)
