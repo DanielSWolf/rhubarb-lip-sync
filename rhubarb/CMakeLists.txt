@@ -324,8 +324,15 @@ endif()
 set_target_properties(webRtc PROPERTIES FOLDER lib)
 
 # ... whereami
-add_library(whereami lib/whereami/src/whereami.c)
-target_include_directories(whereami SYSTEM PUBLIC "lib/whereami/src")
+FetchContent_Declare(
+    whereami
+    GIT_REPOSITORY https://github.com/gpakosz/whereami.git
+    GIT_TAG
+        dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e # master HEAD, 2024-08-26
+)
+FetchContent_MakeAvailable(whereami)
+add_library(whereami ${whereami_SOURCE_DIR}/src/whereami.c)
+target_include_directories(whereami SYSTEM PUBLIC "${whereami_SOURCE_DIR}/src")
 set_target_properties(whereami PROPERTIES FOLDER lib)
 
 ################################################################################
