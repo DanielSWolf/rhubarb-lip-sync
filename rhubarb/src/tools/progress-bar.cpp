@@ -1,6 +1,6 @@
 #include "progress-bar.h"
 
-#include <format.h>
+#include <fmt/format.h>
 
 #include <algorithm>
 #include <chrono>

@@ -1,6 +1,6 @@
 #include "sample-rate-converter.h"
 
-#include <format.h>
+#include <fmt/format.h>
 
 #include <cmath>
 #include <stdexcept>

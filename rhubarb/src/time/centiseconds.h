@@ -1,5 +1,7 @@
 #pragma once
 
+#include <fmt/ostream.h>
+
 #include <chrono>
 #include <ostream>
 
@@ -13,6 +15,9 @@ namespace std {
 std::ostream& operator<<(std::ostream&, centiseconds cs);
 
 }
+
+template <>
+struct fmt::formatter<centiseconds> : fmt::ostream_formatter {};
 
 #pragma warning(push)
 #pragma warning(disable : 4455)
