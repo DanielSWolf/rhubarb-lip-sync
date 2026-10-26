@@ -3,10 +3,11 @@
 #include <fmt/format.h>
 #include <whereami.h>
 
-#include <boost/uuid/uuid.hpp>
-#include <boost/uuid/uuid_generators.hpp>
-#include <boost/uuid/uuid_io.hpp>
+#include <atomic>
+#include <chrono>
+#include <cstdint>
 #include <filesystem>
+#include <random>
 
 #include "file-tools.h"
 #include "tools.h"
@@ -90,10 +91,17 @@ path getBinDirectory() {
 }
 
 path getTempFilePath() {
-    const path tempDirectory = std::filesystem::temp_directory_path();
-    static boost::uuids::random_generator generateUuid;
-    const string fileName = to_string(generateUuid());
-    return tempDirectory / fileName;
+    static std::mt19937_64 generator(std::random_device{}());
+    static std::atomic<uint64_t> counter{0};
+
+    const auto timestamp =
+        static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+    const uint64_t randomNumber = generator();
+    const uint64_t sequence = counter.fetch_add(1, std::memory_order_relaxed);
+
+    const string fileName =
+        fmt::format("rhubarb-{:016x}-{:016x}-{:016x}", timestamp, randomNumber, sequence);
+    return std::filesystem::temp_directory_path() / fileName;
 }
 
 std::tm getLocalTime(const time_t& time) {
