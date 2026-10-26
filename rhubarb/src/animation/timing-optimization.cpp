@@ -1,7 +1,8 @@
 #include "timing-optimization.h"
 
+#include <fmt/format.h>
+
 #include <algorithm>
-#include <boost/lexical_cast.hpp>
 #include <map>
 
 #include "shape-rule.h"
@@ -16,7 +17,7 @@ string getShapesString(const JoiningContinuousTimeline<Shape>& shapes) {
         if (!result.empty()) {
             result.append(" ");
         }
-        result.append(boost::lexical_cast<std::string>(timedShape.getValue()));
+        result.append(fmt::to_string(timedShape.getValue()));
     }
     return result;
 }
