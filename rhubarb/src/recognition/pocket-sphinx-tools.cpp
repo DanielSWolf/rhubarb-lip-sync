@@ -1,5 +1,6 @@
 #include "pocket-sphinx-tools.h"
 
+#include <exception>
 #include <regex>
 
 #include "audio/dc-offset.h"

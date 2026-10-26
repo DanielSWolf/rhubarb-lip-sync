@@ -2,6 +2,8 @@
 
 #include <format.h>
 
+#include <exception>
+
 #include "ogg-vorbis-file-reader.h"
 #include "tools/string-tools.h"
 #include "wave-file-reader.h"

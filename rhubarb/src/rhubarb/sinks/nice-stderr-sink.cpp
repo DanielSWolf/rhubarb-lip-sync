@@ -1,5 +1,7 @@
 #include "nice-stderr-sink.h"
 
+#include <cassert>
+
 #include "logging/formatters.h"
 #include "logging/sinks.h"
 #include "semantic-entries.h"

@@ -2,6 +2,8 @@
 
 #include <format.h>
 
+#include <cassert>
+
 #include "tools/file-tools.h"
 #include "tools/tools.h"
 #include "vorbis/codec.h"

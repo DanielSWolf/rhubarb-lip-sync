@@ -1,4 +1,4 @@
-﻿#include "recognition/tokenization.h"
+#include "recognition/tokenization.h"
 
 #include <gmock/gmock.h>
 #include <utf8.h>

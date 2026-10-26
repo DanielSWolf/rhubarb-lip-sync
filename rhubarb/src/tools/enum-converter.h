@@ -2,8 +2,10 @@
 
 #include <format.h>
 
+#include <istream>
 #include <map>
 #include <optional>
+#include <ostream>
 #include <utility>
 #include <vector>
 

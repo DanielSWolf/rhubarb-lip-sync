@@ -2,6 +2,7 @@
 #include <gsl_util.h>
 #include <tclap/CmdLine.h>
 
+#include <exception>
 #include <fstream>
 #include <iostream>
 #include <nowide/args.hpp>

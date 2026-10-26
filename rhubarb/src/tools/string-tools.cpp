@@ -5,6 +5,7 @@
 #include <utf8proc.h>
 
 #include <regex>
+#include <stdexcept>
 
 using std::regex;
 using std::regex_replace;

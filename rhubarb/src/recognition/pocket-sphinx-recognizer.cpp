@@ -2,6 +2,7 @@
 
 #include <gsl_util.h>
 
+#include <array>
 #include <regex>
 
 #include "audio/audio-segment.h"
