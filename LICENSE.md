@@ -78,7 +78,7 @@ The [fmt](https://github.com/fmtlib/fmt) library is released under the **MIT Lic
 
 ### `[gsl]` Guidelines Support Library
 
-The [Guidelines Support Library](https://github.com/Microsoft/GSL) is released under the **MIT License (MIT)**.
+The [Guidelines Support Library](https://github.com/microsoft/GSL) is released under the **MIT License (MIT)**.
 
 > Copyright (c) 2015 Microsoft Corporation. All rights reserved.
 >

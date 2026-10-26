@@ -1,9 +1,8 @@
 #pragma once
 
-#include <gsl_util.h>
-
 #include <functional>
 #include <future>
+#include <gsl/util>
 
 #include "progress.h"
 

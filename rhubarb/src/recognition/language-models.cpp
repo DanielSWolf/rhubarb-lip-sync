@@ -1,9 +1,8 @@
 #include "language-models.h"
 
-#include <gsl_util.h>
-
 #include <cmath>
 #include <fstream>
+#include <gsl/util>
 #include <map>
 #include <ranges>
 #include <regex>

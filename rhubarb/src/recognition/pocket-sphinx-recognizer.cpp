@@ -1,7 +1,6 @@
 #include "pocket-sphinx-recognizer.h"
 
-#include <gsl_util.h>
-
+#include <gsl/util>
 #include <regex>
 
 #include "audio/audio-segment.h"

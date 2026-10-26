@@ -1,9 +1,9 @@
 #include "voice-activity-detection.h"
 
-#include <gsl_util.h>
 #include <webrtc/common_audio/vad/include/webrtc_vad.h>
 #include <webrtc/common_audio/vad/vad_core.h>
 
+#include <gsl/util>
 #include <ranges>
 
 #include "dc-offset.h"
