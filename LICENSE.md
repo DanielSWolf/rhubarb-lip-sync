@@ -98,7 +98,7 @@ The [Guidelines Support Library](https://github.com/microsoft/GSL) is released u
 
 [libvorbis](https://github.com/xiph/vorbis) is released under the **3-clause BSD license**.
 
-> Copyright (c) 2002-2018 Xiph.org Foundation
+> Copyright (c) 2002-2020 Xiph.org Foundation
 >
 > Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 >

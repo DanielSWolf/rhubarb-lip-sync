@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 4.3)
 
+# Some dependencies declare an outdated minimum CMake version.
+# Treat such declarations as requiring a more recent version instead of failing.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.10 CACHE STRING "" FORCE)
+
 include(FetchContent)
 
 # Use static runtime
@@ -192,44 +196,20 @@ FetchContent_Declare(GSL GIT_REPOSITORY https://github.com/microsoft/GSL.git GIT
 FetchContent_MakeAvailable(GSL)
 
 # ... libogg
-add_library(
-    libogg
-    lib/libogg-1.3.3/include/ogg/ogg.h
-    lib/libogg-1.3.3/src/bitwise.c
-    lib/libogg-1.3.3/src/framing.c
-)
-target_include_directories(libogg SYSTEM PUBLIC "lib/libogg-1.3.3/include")
-target_compile_options(libogg PRIVATE ${disableWarningsFlags})
-set_target_properties(libogg PROPERTIES FOLDER lib)
+FetchContent_Declare(ogg GIT_REPOSITORY https://github.com/xiph/ogg.git GIT_TAG v1.3.6)
+FetchContent_MakeAvailable(ogg)
+target_compile_options(ogg PRIVATE ${disableWarningsFlags})
+set_target_properties(ogg PROPERTIES FOLDER lib)
 
 # ... libvorbis
-add_library(
-    libvorbis
-    lib/libvorbis-1.3.6/include/vorbis/vorbisfile.h
-    lib/libvorbis-1.3.6/lib/bitrate.c
-    lib/libvorbis-1.3.6/lib/block.c
-    lib/libvorbis-1.3.6/lib/codebook.c
-    lib/libvorbis-1.3.6/lib/envelope.c
-    lib/libvorbis-1.3.6/lib/floor0.c
-    lib/libvorbis-1.3.6/lib/floor1.c
-    lib/libvorbis-1.3.6/lib/info.c
-    lib/libvorbis-1.3.6/lib/lpc.c
-    lib/libvorbis-1.3.6/lib/lsp.c
-    lib/libvorbis-1.3.6/lib/mapping0.c
-    lib/libvorbis-1.3.6/lib/mdct.c
-    lib/libvorbis-1.3.6/lib/psy.c
-    lib/libvorbis-1.3.6/lib/registry.c
-    lib/libvorbis-1.3.6/lib/res0.c
-    lib/libvorbis-1.3.6/lib/sharedbook.c
-    lib/libvorbis-1.3.6/lib/smallft.c
-    lib/libvorbis-1.3.6/lib/synthesis.c
-    lib/libvorbis-1.3.6/lib/vorbisfile.c
-    lib/libvorbis-1.3.6/lib/window.c
-)
-target_include_directories(libvorbis SYSTEM PUBLIC "lib/libvorbis-1.3.6/include")
-target_link_libraries(libvorbis libogg)
-target_compile_options(libvorbis PRIVATE ${disableWarningsFlags})
-set_target_properties(libvorbis PROPERTIES FOLDER lib)
+set(OGG_INCLUDE_DIR "${ogg_SOURCE_DIR}/include" CACHE PATH "" FORCE)
+set(OGG_LIBRARY "${ogg_BINARY_DIR}/ogg" CACHE FILEPATH "" FORCE)
+FetchContent_Declare(vorbis GIT_REPOSITORY https://github.com/xiph/vorbis.git GIT_TAG v1.3.7)
+FetchContent_MakeAvailable(vorbis)
+target_compile_options(vorbis PRIVATE ${disableWarningsFlags})
+target_compile_options(vorbisenc PRIVATE ${disableWarningsFlags})
+target_compile_options(vorbisfile PRIVATE ${disableWarningsFlags})
+set_target_properties(vorbis vorbisenc vorbisfile PROPERTIES FOLDER lib)
 
 # ... Nowide
 FetchContent_Declare(
@@ -402,7 +382,7 @@ target_include_directories(rhubarb-audio PRIVATE "src/audio")
 target_link_libraries(
     rhubarb-audio
     webRtc
-    libvorbis
+    vorbisfile
     rhubarb-logging
     rhubarb-time
     rhubarb-tools
