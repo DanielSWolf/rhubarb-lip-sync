@@ -1,5 +1,7 @@
 #pragma once
 
+#include <fmt/ostream.h>
+
 #include <set>
 
 #include "tools/enum-converter.h"
@@ -41,6 +43,9 @@ protected:
 std::ostream& operator<<(std::ostream& stream, Shape value);
 
 std::istream& operator>>(std::istream& stream, Shape& value);
+
+template <>
+struct fmt::formatter<Shape> : fmt::ostream_formatter {};
 
 inline bool isClosed(Shape shape) {
     return shape == Shape::A || shape == Shape::X;

@@ -1,6 +1,6 @@
 #include "string-tools.h"
 
-#include <format.h>
+#include <fmt/format.h>
 #include <utf8.h>
 #include <utf8proc.h>
 
@@ -208,7 +208,7 @@ string escapeJsonString(const string& s) {
             default: {
                 const bool needsEscaping = c < '\x20' || c >= 0x80;
                 if (needsEscaping) {
-                    result += fmt::format("\\u{0:04x}", c);
+                    result += fmt::format("\\u{0:04x}", static_cast<int>(c));
                 } else {
                     result += static_cast<char>(c);
                 }

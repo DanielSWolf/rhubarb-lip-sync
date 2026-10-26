@@ -1,6 +1,8 @@
 #include "ogg-vorbis-file-reader.h"
 
-#include <format.h>
+#include <fmt/format.h>
+
+#include <cassert>
 
 #include "tools/file-tools.h"
 #include "tools/tools.h"

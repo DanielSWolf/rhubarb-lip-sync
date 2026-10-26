@@ -1,5 +1,7 @@
 #pragma once
 
+#include <fmt/ostream.h>
+
 #include "tools/enum-converter.h"
 
 // Defines a subset of the Arpabet
@@ -93,5 +95,8 @@ public:
 std::ostream& operator<<(std::ostream& stream, Phone value);
 
 std::istream& operator>>(std::istream& stream, Phone& value);
+
+template <>
+struct fmt::formatter<Phone> : fmt::ostream_formatter {};
 
 bool isVowel(Phone phone);

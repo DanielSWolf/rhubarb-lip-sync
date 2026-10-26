@@ -109,13 +109,6 @@ find_package(Boost 1.54 REQUIRED)
 include_directories(SYSTEM ${Boost_INCLUDE_DIRS})
 link_libraries(Boost::headers) # Just about every project needs Boost, but just the headers
 
-# ... C++ Format
-file(GLOB cppFormatFiles "lib/cppformat/*.cc")
-add_library(cppFormat ${cppFormatFiles})
-target_include_directories(cppFormat SYSTEM PUBLIC "lib/cppformat")
-target_compile_options(cppFormat PRIVATE ${disableWarningsFlags})
-set_target_properties(cppFormat PROPERTIES FOLDER lib)
-
 # ... Flite
 set(fliteFiles
     lib/flite-1.4/lang/cmulex/cmu_lex.c
@@ -180,6 +173,12 @@ add_library(flite ${fliteFiles})
 target_include_directories(flite SYSTEM PUBLIC "lib/flite-1.4/include" "lib/flite-1.4")
 target_compile_options(flite PRIVATE ${disableWarningsFlags})
 set_target_properties(flite PROPERTIES FOLDER lib)
+
+# ... fmt
+# Treat fmt's headers as system headers, like those of our other third-party libraries
+set(FMT_SYSTEM_HEADERS ON)
+FetchContent_Declare(fmt GIT_REPOSITORY https://github.com/fmtlib/fmt.git GIT_TAG 12.2.0)
+FetchContent_MakeAvailable(fmt)
 
 # ... Google Test
 set(INSTALL_GTEST OFF) # Prevent library files from ending up in our artifacts
@@ -526,7 +525,7 @@ add_library(
     src/time/time-range.h
 )
 target_include_directories(rhubarb-time PRIVATE "src/time")
-target_link_libraries(rhubarb-time cppFormat rhubarb-logging)
+target_link_libraries(rhubarb-time fmt::fmt rhubarb-logging)
 
 # ... rhubarb-tools
 add_library(
@@ -560,7 +559,7 @@ add_library(
     src/tools/tuple-hash.h
 )
 target_include_directories(rhubarb-tools PRIVATE "src/tools")
-target_link_libraries(rhubarb-tools cppFormat whereami utf8cpp utf8proc TCLAP)
+target_link_libraries(rhubarb-tools fmt::fmt whereami utf8cpp utf8proc TCLAP)
 
 # Define Rhubarb executable
 add_executable(
