@@ -5,6 +5,7 @@
 #include "logging/formatters.h"
 #include "logging/sinks.h"
 #include "semantic-entries.h"
+#include "tools/platform-tools.h"
 
 using logging::Level;
 using logging::SimpleConsoleFormatter;
@@ -22,7 +23,7 @@ void NiceStderrSink::receive(const logging::Entry& entry) {
     if (const auto* startEntry = dynamic_cast<const StartEntry*>(&entry)) {
         std::cerr
             << fmt::format(
-                   "Generating lip sync data for {}.", startEntry->getInputFilePath().u8string()
+                   "Generating lip sync data for {}.", pathToUtf8(startEntry->getInputFilePath())
                )
             << std::endl;
         startProgressIndication();

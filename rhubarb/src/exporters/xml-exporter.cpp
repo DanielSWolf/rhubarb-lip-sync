@@ -3,6 +3,7 @@
 #include <pugixml.hpp>
 
 #include "exporter-tools.h"
+#include "tools/platform-tools.h"
 
 void XmlExporter::exportAnimation(const ExporterInput& input, std::ostream& outputStream) {
     pugi::xml_document document;
@@ -12,7 +13,7 @@ void XmlExporter::exportAnimation(const ExporterInput& input, std::ostream& outp
     pugi::xml_node metadataElement = resultElement.append_child("metadata");
 
     pugi::xml_node soundFileElement = metadataElement.append_child("soundFile");
-    soundFileElement.text().set(absolute(input.inputFilePath).u8string());
+    soundFileElement.text().set(pathToUtf8(absolute(input.inputFilePath)));
 
     pugi::xml_node durationElement = metadataElement.append_child("duration");
     durationElement.text().set(formatDuration(input.animation.getRange().getDuration()));

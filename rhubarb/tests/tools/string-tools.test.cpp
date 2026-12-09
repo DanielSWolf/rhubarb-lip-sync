@@ -2,9 +2,18 @@
 
 #include <gmock/gmock.h>
 
+#include "tools/platform-tools.h"
+
 using namespace testing;
 using std::string;
 using std::wstring;
+
+TEST(pathUtf8, preservesNonAsciiFileNames) {
+    const string fileName = "caf\xC3\xA9-\xF0\x9F\x8E\xB5.wav";
+    const auto path = pathFromUtf8(fileName);
+    EXPECT_EQ(path, std::filesystem::path(u8"caf\u00E9-\U0001F3B5.wav"));
+    EXPECT_EQ(pathToUtf8(path), fileName);
+}
 
 // splitIntoLines
 

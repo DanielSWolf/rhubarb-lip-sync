@@ -5,6 +5,7 @@
 #include "audio/sample-rate-converter.h"
 #include "time/timed-logging.h"
 #include "time/timeline.h"
+#include "tools/platform-tools.h"
 
 using std::optional;
 using std::runtime_error;
@@ -21,10 +22,10 @@ static lambda_unique_ptr<ps_decoder_t> createDecoder(optional<std::string> dialo
             true,
             // Set acoustic model
             "-hmm",
-            (getSphinxModelDirectory() / "acoustic-model").u8string().c_str(),
+            pathToUtf8(getSphinxModelDirectory() / "acoustic-model").c_str(),
             // Set phonetic language model
             "-allphone",
-            (getSphinxModelDirectory() / "en-us-phone.lm.bin").u8string().c_str(),
+            pathToUtf8(getSphinxModelDirectory() / "en-us-phone.lm.bin").c_str(),
             "-allphone_ci",
             "yes",
             // Set language model probability weight.

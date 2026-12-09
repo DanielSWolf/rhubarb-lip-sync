@@ -10,7 +10,7 @@ using std::string;
 using TCLAP::CmdLineInterface;
 
 string getBinaryName() {
-    return getBinPath().filename().u8string();
+    return pathToUtf8(getBinPath().filename());
 }
 
 void NiceCmdLineOutput::version(CmdLineInterface& cli) {
