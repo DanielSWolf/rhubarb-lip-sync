@@ -6,6 +6,7 @@
 #include "logging/formatters.h"
 #include "logging/sinks.h"
 #include "semantic-entries.h"
+#include "tools/platform-tools.h"
 
 using logging::Level;
 using logging::SimpleConsoleFormatter;
@@ -28,7 +29,7 @@ void QuietStderrSink::receive(const logging::Entry& entry) {
             // This is the first message we print. Give a bit of context.
             const string intro = inputFilePath
                 ? fmt::format(
-                      "{} {} processing file {}:", appName, appVersion, inputFilePath->u8string()
+                      "{} {} processing file {}:", appName, appVersion, pathToUtf8(*inputFilePath)
                   )
                 : fmt::format("{} {}:", appName, appVersion);
             std::cerr << intro << std::endl;

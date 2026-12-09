@@ -3,6 +3,7 @@
 #include <fmt/format.h>
 
 #include "ogg-vorbis-file-reader.h"
+#include "tools/platform-tools.h"
 #include "tools/string-tools.h"
 #include "wave-file-reader.h"
 
@@ -12,7 +13,7 @@ using std::filesystem::path;
 
 std::unique_ptr<AudioClip> createAudioFileClip(path filePath) {
     try {
-        const string extension = toLowerCase(filePath.extension().u8string());
+        const string extension = toLowerCase(pathToUtf8(filePath.extension()));
         if (extension == ".wav") {
             return std::make_unique<WaveFileReader>(filePath);
         }
@@ -27,7 +28,7 @@ std::unique_ptr<AudioClip> createAudioFileClip(path filePath) {
         );
     } catch (...) {
         std::throw_with_nested(
-            runtime_error(fmt::format("Could not open sound file {}.", filePath.u8string()))
+            runtime_error(fmt::format("Could not open sound file {}.", pathToUtf8(filePath)))
         );
     }
 }

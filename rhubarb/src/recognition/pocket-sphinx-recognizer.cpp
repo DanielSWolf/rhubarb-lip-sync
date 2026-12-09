@@ -11,6 +11,7 @@
 #include "time/continuous-timeline.h"
 #include "time/timed-logging.h"
 #include "tokenization.h"
+#include "tools/platform-tools.h"
 
 extern "C" {
 #include <state_align_search.h>
@@ -62,12 +63,12 @@ void addMissingDictionaryWords(const vector<string>& words, ps_decoder_t& decode
 lambda_unique_ptr<ngram_model_t> createDefaultLanguageModel(ps_decoder_t& decoder) {
     path modelPath = getSphinxModelDirectory() / "en-us.lm.bin";
     lambda_unique_ptr<ngram_model_t> result(
-        ngram_model_read(decoder.config, modelPath.u8string().c_str(), NGRAM_AUTO, decoder.lmath),
+        ngram_model_read(decoder.config, pathToUtf8(modelPath).c_str(), NGRAM_AUTO, decoder.lmath),
         [](ngram_model_t* lm) { ngram_model_free(lm); }
     );
     if (!result) {
         throw runtime_error(
-            fmt::format("Error reading language model from {}.", modelPath.u8string())
+            fmt::format("Error reading language model from {}.", pathToUtf8(modelPath))
         );
     }
 
@@ -127,10 +128,10 @@ static lambda_unique_ptr<ps_decoder_t> createDecoder(optional<std::string> dialo
             true,
             // Set acoustic model
             "-hmm",
-            (getSphinxModelDirectory() / "acoustic-model").u8string().c_str(),
+            pathToUtf8(getSphinxModelDirectory() / "acoustic-model").c_str(),
             // Set pronunciation dictionary
             "-dict",
-            (getSphinxModelDirectory() / "cmudict-en-us.dict").u8string().c_str(),
+            pathToUtf8(getSphinxModelDirectory() / "cmudict-en-us.dict").c_str(),
             // Add noise against zero silence
             // (see http://cmusphinx.sourceforge.net/wiki/faq#qwhy_my_accuracy_is_poor)
             "-dither",

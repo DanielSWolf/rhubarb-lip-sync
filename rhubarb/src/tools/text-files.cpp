@@ -4,6 +4,7 @@
 
 #include <fstream>
 
+#include "platform-tools.h"
 #include "string-tools.h"
 
 using std::string;
@@ -11,7 +12,7 @@ using std::filesystem::path;
 
 string readUtf8File(path filePath) {
     if (!exists(filePath)) {
-        throw std::invalid_argument(fmt::format("File {} does not exist.", filePath.u8string()));
+        throw std::invalid_argument(fmt::format("File {} does not exist.", pathToUtf8(filePath)));
     }
     try {
         std::ifstream file;
@@ -25,7 +26,7 @@ string readUtf8File(path filePath) {
         return text;
     } catch (...) {
         std::throw_with_nested(
-            std::runtime_error(fmt::format("Error reading file {0}.", filePath.u8string()))
+            std::runtime_error(fmt::format("Error reading file {0}.", pathToUtf8(filePath)))
         );
     }
 }

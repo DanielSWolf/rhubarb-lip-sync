@@ -214,7 +214,7 @@ lambda_unique_ptr<ngram_model_t> createLanguageModel(
 
     return lambda_unique_ptr<ngram_model_t>(
         ngram_model_read(
-            decoder.config, tempFilePath.u8string().c_str(), NGRAM_ARPA, decoder.lmath
+            decoder.config, pathToUtf8(tempFilePath).c_str(), NGRAM_ARPA, decoder.lmath
         ),
         [](ngram_model_t* lm) { ngram_model_free(lm); }
     );

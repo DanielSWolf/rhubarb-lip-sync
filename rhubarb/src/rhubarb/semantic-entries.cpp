@@ -1,5 +1,7 @@
 #include "semantic-entries.h"
 
+#include "tools/platform-tools.h"
+
 using logging::Level;
 using std::string;
 
@@ -8,7 +10,7 @@ SemanticEntry::SemanticEntry(Level level, const string& message) :
 
 StartEntry::StartEntry(const std::filesystem::path& inputFilePath) :
     SemanticEntry(
-        Level::Info, fmt::format("Application startup. Input file: {}.", inputFilePath.u8string())
+        Level::Info, fmt::format("Application startup. Input file: {}.", pathToUtf8(inputFilePath))
     ),
     inputFilePath(inputFilePath) {}
 

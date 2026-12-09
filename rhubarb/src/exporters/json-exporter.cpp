@@ -1,6 +1,7 @@
 #include "json-exporter.h"
 
 #include "exporter-tools.h"
+#include "tools/platform-tools.h"
 #include "tools/string-tools.h"
 
 using std::string;
@@ -13,7 +14,7 @@ void JsonExporter::exportAnimation(const ExporterInput& input, std::ostream& out
     outputStream << "  \"metadata\": {\n";
     outputStream
         << "    \"soundFile\": \""
-        << escapeJsonString(absolute(input.inputFilePath).u8string())
+        << escapeJsonString(pathToUtf8(absolute(input.inputFilePath)))
         << "\",\n";
     outputStream
         << "    \"duration\": "

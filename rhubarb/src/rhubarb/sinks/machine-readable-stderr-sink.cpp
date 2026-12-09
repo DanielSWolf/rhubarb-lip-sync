@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "semantic-entries.h"
+#include "tools/platform-tools.h"
 #include "tools/string-tools.h"
 
 using logging::Level;
@@ -24,7 +25,7 @@ void MachineReadableStderrSink::receive(const logging::Entry& entry) {
     optional<string> line;
     if (dynamic_cast<const SemanticEntry*>(&entry)) {
         if (const auto* startEntry = dynamic_cast<const StartEntry*>(&entry)) {
-            const string file = escapeJsonString(startEntry->getInputFilePath().u8string());
+            const string file = escapeJsonString(pathToUtf8(startEntry->getInputFilePath()));
             line = fmt::format(
                 R"({{ "type": "start", "file": "{}", {} }})", file, formatLogProperty(entry)
             );

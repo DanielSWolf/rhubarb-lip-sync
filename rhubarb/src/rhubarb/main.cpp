@@ -44,7 +44,6 @@ using std::string;
 using std::unique_ptr;
 using std::vector;
 using std::filesystem::path;
-using std::filesystem::u8path;
 using std::views::transform;
 
 namespace tclap = TCLAP;
@@ -272,7 +271,8 @@ int main(int argc, char* argv[]) {
         logging::removeSink(defaultSink);
         // ... to log file
         if (logFileName.isSet()) {
-            auto fileSink = createFileSink(u8path(logFileName.getValue()), logLevel.getValue());
+            auto fileSink =
+                createFileSink(pathFromUtf8(logFileName.getValue()), logLevel.getValue());
             logging::addSink(fileSink);
         }
 
@@ -280,7 +280,7 @@ int main(int argc, char* argv[]) {
         if (maxThreadCount.getValue() < 1) {
             throw std::runtime_error("Thread count must be 1 or higher.");
         }
-        path inputFilePath = u8path(inputFileName.getValue());
+        path inputFilePath = pathFromUtf8(inputFileName.getValue());
         ShapeSet targetShapeSet = getTargetShapeSet(extendedShapes.getValue());
 
         unique_ptr<Exporter> exporter = createExporter(
@@ -306,7 +306,7 @@ int main(int argc, char* argv[]) {
             logging::info("Starting animation.");
             JoiningContinuousTimeline<Shape> animation = animateWaveFile(
                 inputFilePath,
-                dialogFile.isSet() ? readUtf8File(u8path(dialogFile.getValue()))
+                dialogFile.isSet() ? readUtf8File(pathFromUtf8(dialogFile.getValue()))
                                    : optional<string>(),
                 *createRecognizer(recognizerKind.getValue()),
                 targetShapeSet,
@@ -318,7 +318,7 @@ int main(int argc, char* argv[]) {
             // Export animation
             optional<std::ofstream> outputFile;
             if (outputFileName.isSet()) {
-                outputFile.emplace(u8path(outputFileName.getValue()));
+                outputFile.emplace(pathFromUtf8(outputFileName.getValue()));
                 outputFile->exceptions(std::ifstream::failbit | std::ifstream::badbit);
             }
             ExporterInput exporterInput = ExporterInput(inputFilePath, animation, targetShapeSet);
@@ -330,7 +330,7 @@ int main(int argc, char* argv[]) {
         } catch (...) {
             std::throw_with_nested(
                 std::runtime_error(
-                    fmt::format("Error processing file {}.", inputFilePath.u8string())
+                    fmt::format("Error processing file {}.", pathToUtf8(inputFilePath))
                 )
             );
         }

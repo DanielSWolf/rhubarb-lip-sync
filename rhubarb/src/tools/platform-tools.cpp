@@ -15,6 +15,15 @@
 using std::string;
 using std::filesystem::path;
 
+path pathFromUtf8(std::string_view utf8) {
+    return path(std::u8string(utf8.begin(), utf8.end()));
+}
+
+string pathToUtf8(const path& filePath) {
+    const auto utf8 = filePath.u8string();
+    return string(reinterpret_cast<const char*>(utf8.data()), utf8.size());
+}
+
 path _getBinPath() {
     try {
         // Determine path length
@@ -57,8 +66,8 @@ path _getBinDirectory() {
         throw std::runtime_error(
             fmt::format(
                 "Found Rhubarb executable at {}, but could not find resource file {}.",
-                binPath.u8string(),
-                testPath.u8string()
+                pathToUtf8(binPath),
+                pathToUtf8(testPath)
             )
         );
     }
@@ -67,7 +76,7 @@ path _getBinDirectory() {
     } catch (...) {
         throw std::runtime_error(
             fmt::format(
-                "Cannot read resource file {}. Please check file permissions.", testPath.u8string()
+                "Cannot read resource file {}. Please check file permissions.", pathToUtf8(testPath)
             )
         );
     }
