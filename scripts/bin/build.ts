@@ -213,6 +213,7 @@ async function compressDir(sourceDir: string, targetArchivePath: string): Promis
     });
   } else if (/\.tar\.xz$/i.test(targetArchivePath)) {
     await execa(path7z, ['a', 'dummy.tar', '-so', `${sourceDir}/*`], {
+      buffer: false,
       stderr: 'inherit',
     }).pipe(path7z, ['a', '-sidummy.tar', targetArchivePath], { stderr: 'inherit' });
   } else {
