@@ -4,6 +4,7 @@ on: push
 
 jobs:
   build:
+    name: Build (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.publish && 'with' || 'without' }} artifacts)
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
