@@ -388,10 +388,13 @@ To use Rhubarb Lip Sync on Windows, macOS, or Linux, you can just download the b
 === Prerequisites
 
 * CMake 4.3 or later
+* Ninja 1.11 or later
 * A C{plus}{plus} compiler that supports C{plus}{plus}23 +
 (Rhubarb Lip Sync is regularly built using Visual Studio 2026, Xcode 26, GCC 15, and Clang 20.)
 * Node.js 24 or later
 * JDK 21 (for building Rhubarb for Spine)
+
+On Windows, run the build from an x64 Native Tools Command Prompt for Visual Studio so the MSVC toolchain is available to Ninja.
 
 Make sure your checkout includes the Git LFS files, which contain audio fixtures used by the tests. From the repository root, run:
 

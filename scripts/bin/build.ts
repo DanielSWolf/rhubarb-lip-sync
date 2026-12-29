@@ -63,23 +63,17 @@ async function buildRhubarb({ compiler, test }: BuildOptions): Promise<void> {
 
   // Configure CMake
   const compilerOptions = {
-    msvc: ['-G', 'Visual Studio 18 2026', '-A', 'x64'],
-    xcode: ['-G', 'Xcode'],
-    gcc: [
-      ...['-G', 'Unix Makefiles'],
-      ...['-D', 'CMAKE_C_COMPILER=gcc'],
-      ...['-D', 'CMAKE_CXX_COMPILER=g++'],
-    ],
-    clang: [
-      ...['-G', 'Unix Makefiles'],
-      ...['-D', 'CMAKE_C_COMPILER=clang'],
-      ...['-D', 'CMAKE_CXX_COMPILER=clang++'],
-    ],
+    msvc: ['-D', 'CMAKE_C_COMPILER=cl.exe', '-D', 'CMAKE_CXX_COMPILER=cl.exe'],
+    xcode: ['-D', 'CMAKE_C_COMPILER=/usr/bin/clang', '-D', 'CMAKE_CXX_COMPILER=/usr/bin/clang++'],
+    gcc: ['-D', 'CMAKE_C_COMPILER=gcc', '-D', 'CMAKE_CXX_COMPILER=g++'],
+    clang: ['-D', 'CMAKE_C_COMPILER=clang', '-D', 'CMAKE_CXX_COMPILER=clang++'],
   }[compiler];
   await execa(
     'cmake',
     [
+      ...['-G', 'Ninja'],
       ...compilerOptions,
+      ...['-D', 'CMAKE_BUILD_TYPE=Release'],
       ...['-S', rhubarbDir],
       ...['-D', `RHUBARB_ARTIFACT_DIR=${rhubarbBuildDir}`],
     ],
@@ -87,9 +81,7 @@ async function buildRhubarb({ compiler, test }: BuildOptions): Promise<void> {
   );
 
   // Build with CMake
-  await execa('cmake', ['--build', rhubarbBuildDir, '--config', 'Release', '--parallel'], {
-    stdio: 'inherit',
-  });
+  await execa('cmake', ['--build', rhubarbBuildDir, '--parallel'], { stdio: 'inherit' });
 
   // Run tests
   if (test) {

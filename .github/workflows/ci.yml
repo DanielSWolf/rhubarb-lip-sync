@@ -49,7 +49,22 @@ jobs:
         shell: bash
         run: npm run check
 
+      # The Ninja build needs cl.exe on PATH and MSVC and Windows SDK paths in INCLUDE and LIB.
+      # Run the build in the same step as Developer PowerShell so it inherits those variables.
+      - name: Build, test, and package (MSVC)
+        if: ${{ matrix.compiler == 'msvc' }}
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsPath) {
+            throw 'Could not find a Visual Studio installation with x64 C++ tools.'
+          }
+          & "$vsPath\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          npm.cmd run build -- --test --compiler msvc
+
       - name: Build, test, and package
+        if: ${{ matrix.compiler != 'msvc' }}
         shell: bash
         run: npm run build -- --test --compiler ${{ matrix.compiler }}
 
