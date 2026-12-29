@@ -1,4 +1,5 @@
 #include <fmt/format.h>
+#include <fmt/ranges.h>
 #include <tclap/CmdLine.h>
 
 #include <exception>
@@ -33,7 +34,6 @@
 #include "tools/nice-cmd-line-output.h"
 #include "tools/parallel.h"
 #include "tools/platform-tools.h"
-#include "tools/string-tools.h"
 #include "tools/text-files.h"
 
 using std::exception;
@@ -294,7 +294,7 @@ int main(int argc, char* argv[]) {
         logging::log(StartEntry(inputFilePath));
         logging::debugFormat(
             "Command line: {}",
-            join(args | transform([](string arg) { return fmt::format("\"{}\"", arg); }), " ")
+            fmt::join(args | transform([](string arg) { return fmt::format("\"{}\"", arg); }), " ")
         );
 
         try {

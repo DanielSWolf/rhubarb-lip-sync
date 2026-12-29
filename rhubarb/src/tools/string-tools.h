@@ -1,6 +1,5 @@
 #pragma once
 
-#include <fmt/ostream.h>
 #include <utf8proc.h>
 
 #include <algorithm>
@@ -62,17 +61,5 @@ constexpr NormalizationOptions operator|(NormalizationOptions a, NormalizationOp
 }
 
 std::string normalizeUnicode(const std::string& s, NormalizationOptions options);
-
-template <typename T>
-std::string join(T range, const std::string separator) {
-    std::string result;
-    bool isFirst = true;
-    for (const auto& element : range) {
-        if (!isFirst) result.append(separator);
-        isFirst = false;
-        result.append(fmt::to_string(fmt::streamed(element)));
-    }
-    return result;
-}
 
 std::string escapeJsonString(const std::string& s);

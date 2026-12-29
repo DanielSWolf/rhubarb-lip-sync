@@ -1,5 +1,6 @@
 #include "voice-activity-detection.h"
 
+#include <fmt/ranges.h>
 #include <webrtc/common_audio/vad/include/webrtc_vad.h>
 #include <webrtc/common_audio/vad/vad_core.h>
 
@@ -83,7 +84,7 @@ JoiningBoundedTimeline<void> detectVoiceActivity(
     logging::debugFormat(
         "Found {} sections of voice activity: {}",
         activity.size(),
-        join(
+        fmt::join(
             activity | transform([](const Timed<void>& t) {
                 return format("{0}-{1}", t.getStart(), t.getEnd());
             }),
