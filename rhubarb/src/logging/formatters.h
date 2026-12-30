@@ -1,19 +1,20 @@
 #pragma once
 
-#include "Formatter.h"
+#include "formatter.h"
 
 namespace logging {
 
-	class SimpleConsoleFormatter : public Formatter {
-	public:
-		std::string format(const Entry& entry) override;
-	};
+class SimpleConsoleFormatter : public Formatter {
+public:
+    std::string format(const Entry& entry) override;
+};
 
-	class SimpleFileFormatter : public Formatter {
-	public:
-		std::string format(const Entry& entry) override;
-	private:
-		SimpleConsoleFormatter consoleFormatter;
-	};
+class SimpleFileFormatter : public Formatter {
+public:
+    std::string format(const Entry& entry) override;
 
-}
+private:
+    SimpleConsoleFormatter consoleFormatter;
+};
+
+} // namespace logging

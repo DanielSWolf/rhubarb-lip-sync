@@ -4,101 +4,113 @@ on: push
 
 jobs:
   build:
+    name: Build (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.publish && 'with' || 'without' }} artifacts)
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - description: Windows - Visual Studio
-            os: windows-2019
-            cmakeOptions: '-G "Visual Studio 16 2019" -A x64'
+          - os: windows-2025-vs2026
+            compiler: msvc
             publish: true
-          - description: macOS - Xcode
-            os: macos-13
-            cmakeOptions: ""
+          - os: macos-26-intel
+            compiler: xcode
             publish: true
-          - description: Linux - GCC
-            os: ubuntu-20.04
-            cmakeOptions: "-D CMAKE_C_COMPILER=gcc-10 -D CMAKE_CXX_COMPILER=g++-10"
+          - os: ubuntu-26.04
+            compiler: gcc
             publish: true
-          - description: Linux - Clang
-            os: ubuntu-20.04
-            cmakeOptions: "-D CMAKE_C_COMPILER=clang-12 -D CMAKE_CXX_COMPILER=clang++-12"
+          - os: ubuntu-26.04
+            compiler: clang
             publish: false
-    env:
-      BOOST_ROOT: ${{ github.workspace }}/lib/boost
-      BOOST_URL: https://sourceforge.net/projects/boost/files/boost/1.86.0/boost_1_86_0.tar.bz2/download
+
     steps:
+      - name: Deactivate EOL conversion
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           lfs: true
-      - name: Restore Boost from cache
-        uses: actions/cache@v4
-        id: cache-boost
+
+      - name: Install NPM dependencies
+        shell: bash
+        run: npm install
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
         with:
-          path: ${{ env.BOOST_ROOT }}
-          key: ${{ env.BOOST_URL }}
-      - name: Download Boost
-        if: steps.cache-boost.outputs.cache-hit != 'true'
+          distribution: temurin
+          java-version: 21
+
+      - name: Check code
         shell: bash
+        run: npm run check
+
+      # The Ninja build needs cl.exe on PATH and MSVC and Windows SDK paths in INCLUDE and LIB.
+      # Run the build in the same step as Developer PowerShell so it inherits those variables.
+      - name: Build, test, and package (MSVC)
+        if: ${{ matrix.compiler == 'msvc' }}
+        shell: pwsh
         run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            # use forward slashes only
-            BOOST_ROOT=$(echo $BOOST_ROOT | sed 's/\\/\//g')
-          fi
-          mkdir -p $BOOST_ROOT
-          curl --insecure -L $BOOST_URL | tar -xj --strip-components=1 -C $BOOST_ROOT
-      - name: Build Rhubarb
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if ($LASTEXITCODE -ne 0 -or -not $vsPath) {
+            throw 'Could not find a Visual Studio installation with x64 C++ tools.'
+          }
+          & "$vsPath\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          npm.cmd run build -- --test --compiler msvc
+
+      - name: Build, test, and package
+        if: ${{ matrix.compiler != 'msvc' }}
         shell: bash
-        run: |
-          JAVA_HOME=$JAVA_HOME_11_X64
-          mkdir build
-          cd build
-          cmake ${{ matrix.cmakeOptions }} ..
-          cmake --build . --config Release --target package
-      - name: Run tests
-        shell: bash
-        run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            ./build/rhubarb/Release/runTests.exe
-          else
-            ./build/rhubarb/runTests
-          fi
+        run: npm run build -- --test --compiler ${{ matrix.compiler }}
+
       - name: Upload artifacts
         if: ${{ matrix.publish }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.description }}
-          path: build/*.zip
-
+          name: 'binaries ${{ matrix.os }} ${{ matrix.compiler }}'
+          path: |
+            cli-build/*.zip
+            cli-build/*.tar.xz
   release:
     needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
     steps:
       - name: Checkout changelog
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: CHANGELOG.md
+
       - name: Extract changelog data
         run: |
           # Store the release name in env.releaseName
           HEADER=$(awk '/^## / {sub(/^## /, ""); print; exit}' CHANGELOG.md)
-          echo "releaseName=$HEADER" >> $GITHUB_ENV
+          echo "releaseName=$HEADER" >> "$GITHUB_ENV"
 
           # Store the changelog body in changes.txt
           awk '/^## / {if (found) exit; found=1; next} found' CHANGELOG.md > changes.txt
+
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           merge-multiple: true
+
       - name: Create GitHub release draft
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           name: ${{ env.releaseName }}
           body_path: changes.txt
-          files: "*.zip"
+          fail_on_unmatched_files: true
+          files: |
+            *.zip
+            *.tar.xz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

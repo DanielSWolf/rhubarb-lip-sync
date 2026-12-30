@@ -1,3 +1,8 @@
 .vs/
-build/
+.vscode/
 *.user
+build/
+cli-build/
+node_modules/
+
+yarn.lock

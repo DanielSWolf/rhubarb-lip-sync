@@ -44,7 +44,7 @@ https://www.youtube.com/watch?v=zzdPSFJRlEo[image:http://img.youtube.com/vi/zzdP
 [[afterEffects]]
 === Adobe After Effects
 
-You can use Rhubarb Lip Sync to animate dialog right from Adobe After Effects. For more information, <<extras/AdobeAfterEffects/README.adoc#,follow this link>> or see the directory `extras/AdobeAfterEffects`.
+You can use Rhubarb Lip Sync to animate dialog right from Adobe After Effects. For more information, <<extras/after-effects/README.adoc#,follow this link>> or see the directory `extras/after-effects`.
 
 image:img/after-effects.png[]
 
@@ -58,14 +58,14 @@ image:img/moho.png[]
 [[spine]]
 === Spine by Esoteric Software
 
-Rhubarb Lip Sync for Spine is a graphical tool that allows you to import a Spine project, perform automatic lip sync, then re-import the result into Spine. For more information, <<extras/EsotericSoftwareSpine/README.adoc#,follow this link>> or see the directory `extras/EsotericSoftwareSpine` of the download.
+Rhubarb Lip Sync for Spine is a graphical tool that allows you to import a Spine project, perform automatic lip sync, then re-import the result into Spine. For more information, <<extras/spine/README.adoc#,follow this link>> or see the directory `extras/spine` of the download.
 
 image:img/spine.png[]
 
 [[vegas]]
 === Vegas Pro by Magix
 
-Rhubarb Lip Sync also comes with two plugin scripts for Vegas Pro (previously Sony Vegas).  For more information, <<extras/MagixVegas/README.adoc#,follow this link>> or see the directory `extras/MagixVegas` of the download.
+Rhubarb Lip Sync also comes with two plugin scripts for Vegas Pro (previously Sony Vegas).  For more information, <<extras/vegas-pro/README.adoc#,follow this link>> or see the directory `extras/vegas-pro` of the download.
 
 image:img/vegas.png[]
 
@@ -290,7 +290,7 @@ XML format is rather verbose. The following is the output for a person saying 'H
 
 [source,xml]
 ----
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0"?>
 <rhubarbResult>
   <metadata>
     <soundFile>C:\Users\Daniel\Desktop\av\hi\hi.wav</soundFile>
@@ -385,21 +385,44 @@ As a rule of thumb, everything you can use through the command-line interface ad
 
 To use Rhubarb Lip Sync on Windows, macOS, or Linux, you can just download the binary release for your operating system. If you want to modify the code or use Rhubarb on a less-common operating system, this section describes how to build it yourself.
 
-You'll need the following software installed:
+=== Prerequisites
 
-* CMake 3.10+
-* A C{plus}{plus} compiler that supports C{plus}{plus}17 +
-(Rhubarb Lip Sync is regularly built using Visual Studio 2019, Xcode 14, GCC 10, and Clang 12.)
-* A current version of Boost
-* JDK 8.x (for building Rhubarb for Spine)
+* CMake 4.3 or later
+* Ninja 1.11 or later
+* A C{plus}{plus} compiler that supports C{plus}{plus}23 +
+(Rhubarb Lip Sync is regularly built using Visual Studio 2026, Xcode 26, GCC 15, and Clang 20.)
+* Node.js 24 or later
+* JDK 21 (for building Rhubarb for Spine)
 
-Then, follow these steps:
+On Windows, run the build from an x64 Native Tools Command Prompt for Visual Studio so the MSVC toolchain is available to Ninja.
 
-. Create an empty directory `/build` within the Rhubarb repository
-. Move to the new `/build` directory
-. Configure CMake by running `cmake ..` +
-Optionally, pass flags for setting the generator, compiler etc.. For working examples, see `.github\workflows\ci.yml`.
-. Build Rhubarb Lip Sync by running `cmake --build . --config Release`
+Make sure your checkout includes the Git LFS files, which contain audio fixtures used by the tests. From the repository root, run:
+
+[source,shell]
+----
+git lfs pull
+npm install
+----
+
+=== Native command-line tool only
+
+[source,shell]
+----
+npm run build -- rhubarb
+----
+
+This builds the native executable and places it alongside its runtime resources in `cli-build/rhubarb/`.
+
+=== Full release package
+
+[source,shell]
+----
+npm run build
+----
+
+This creates a release archive in `cli-build/` (`.tar.xz` on Linux, `.zip` on Windows and macOS).
+
+Run `npm run build -- --help` to see the available targets and options, including `--compiler` to select a toolchain and `--test` to run tests after building.
 
 == I'd love to hear from you!
 
